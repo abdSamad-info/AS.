@@ -13,7 +13,7 @@
     <meta name="author" content="Abdul Samad" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="theme-color" content="#06070b" />
+    <meta name="theme-color" content="#090A0D" />
     <meta name="rating" content="General" />
     <meta name="geo.region" content="PK-SD" />
     <meta name="geo.placename" content="Karachi" />
@@ -32,11 +32,11 @@
           if (isLight) {
             document.documentElement.classList.add('light');
             document.documentElement.classList.remove('dark');
-            if (metaTheme) metaTheme.setAttribute('content', '#f8fafc');
+            if (metaTheme) metaTheme.setAttribute('content', '#FAFAFA');
           } else {
             document.documentElement.classList.add('dark');
             document.documentElement.classList.remove('light');
-            if (metaTheme) metaTheme.setAttribute('content', '#06070b');
+            if (metaTheme) metaTheme.setAttribute('content', '#090A0D');
           }
         } catch (e) {}
       })();
@@ -45,20 +45,20 @@
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.abdsamad.online/" />
-    <meta property="og:title" content="Abdul Samad | Full Stack & Backend Engineer" />
-    <meta property="og:description" content="Full Stack Developer specializing in Node.js, Express, React, TypeScript, PostgreSQL, Shopify App Bridge, and Cloud Infrastructure (GCP). Explore production applications & live case studies." />
-    <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200&h=630" />
-    <meta property="og:image:alt" content="Abdul Samad Full Stack Engineer Portfolio" />
+    <meta property="og:title" content="Abdul Samad | Software Engineer · Backend & Shopify Systems" />
+    <meta property="og:description" content="Software Engineer building production REST & GraphQL APIs, 3 live Shopify apps (Presia, Varia, Alira), and PostgreSQL/GCP backends. Open to Remote & On-Site roles." />
+    <meta property="og:image" content="https://www.abdsamad.online/images/abdfolio.png" />
+    <meta property="og:image:alt" content="Abdul Samad Software Engineer Portfolio" />
     <meta property="og:site_name" content="Abdul Samad Portfolio" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.abdsamad.online/" />
-    <meta name="twitter:title" content="Abdul Samad | Full Stack & Backend Engineer" />
-    <meta name="twitter:description" content="Full Stack Developer specializing in Node.js, Express, React, TypeScript, PostgreSQL, Shopify Apps, and Cloud Infrastructure." />
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200&h=630" />
-    <meta name="twitter:image:alt" content="Abdul Samad Full Stack Engineer Portfolio" />
+    <meta name="twitter:title" content="Abdul Samad | Software Engineer · Backend & Shopify Systems" />
+    <meta name="twitter:description" content="Software Engineer specializing in Node.js, TypeScript, PostgreSQL, 3 live Shopify apps (Presia, Varia, Alira), and GCP." />
+    <meta name="twitter:image" content="https://www.abdsamad.online/images/abdfolio.png" />
+    <meta name="twitter:image:alt" content="Abdul Samad Software Engineer Portfolio" />
 
     <!-- Google Analytics (gtag.js) - Visitor & Performance Insights -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D52N1E7C4"></script>
@@ -113,8 +113,6 @@
                   "addressCountry": "Canada"
                 }
               },
-              "email": "mailto:samadpakhtoon09@gmail.com",
-              "telephone": "+92-330-5786110",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Karachi",
@@ -198,8 +196,35 @@
       }
     </script>
   </head>
-  <body class="bg-bg text-[#f1f5f9] antialiased selection:bg-accent/30 selection:text-white">
-    <div id="root"></div>
+  <body class="bg-canvas text-primary antialiased selection:bg-accent/25 selection:text-primary">
+    <div id="root">
+      <!-- Crawler & No-JS Semantic Content Fallback (replaced automatically when React mounts) -->
+      <header style="max-width:1120px;margin:0 auto;padding:24px 20px;border-bottom:1px solid #232730;">
+        <strong>Abdul Samad</strong> — Software Engineer (Full Stack &amp; Backend) · Karachi, Pakistan (Remote &amp; On-Site Ready)
+      </header>
+      <main style="max-width:1120px;margin:0 auto;padding:32px 20px;line-height:1.6;">
+        <h1>Building reliable backend systems, APIs, and Shopify apps.</h1>
+        <p>
+          Software Engineer at Glacier Agency (Toronto, Remote) specializing in Node.js, Express, TypeScript, PostgreSQL, MongoDB, Shopify App Bridge, GraphQL Admin APIs, and Google Cloud Platform. Diagnoses p95/p99 latency spikes, removes in-loop DB queries, adds missing indexes and caching, and ships production merchant systems.
+        </p>
+        <section>
+          <h2>Featured Production Systems</h2>
+          <ul>
+            <li><strong>Presia</strong> (Lead Engineer · Live on Shopify) — Embedded Shopify prescription eyewear app with custom multi-tier lens pricing engine and Google Cloud Storage upload pipelines.</li>
+            <li><strong>Varia</strong> (Lead Engineer · Live on Shopify) — Production Shopify merchant app engineered with App Bridge, GraphQL Admin API, OAuth 2.0, HMAC webhooks, and PostgreSQL.</li>
+            <li><strong>Alira</strong> (Core Contributor · Live on Shopify) — Optical facial sizing app with Firestore per-shop configs, Shopify Billing GraphQL quotas, and cart line-item fulfillment sync.</li>
+            <li><strong>Forge</strong> (Creator · Desktop v3.0.2) — Offline-first Electron desktop workspace with decoupled IPC bridge and debounced local JSON storage.</li>
+            <li><strong>Electrica</strong> (Full Stack) — Contractor platform with RBAC dashboards, OTP HttpOnly cookie sessions, and sub-50ms Socket.io chat.</li>
+            <li><strong>Cinema Ticket System</strong> (Backend Engine) — Seat booking API with atomic double-booking locks and MongoDB compound indexes delivering 30%+ faster read queries.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Experience &amp; Education</h2>
+          <p><strong>Software Engineer — Glacier Agency</strong> (May 2025 – Present, Remote): Production REST &amp; GraphQL p95/p99 latency profiling, N+1 query removal, PostgreSQL/MongoDB indexing &amp; caching, custom Shopify applications, and GCP deployments.</p>
+          <p><strong>BS in Computer Science</strong> — University of Sindh, Jamshoro (Jan 2020 – Dec 2023).</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,106 +1,115 @@
-import { motion } from "motion/react";
-import { Server, Database, ShoppingBag, ArrowDown, FileText, ArrowRight } from "lucide-react";
+import { ArrowDownRight, Github, Linkedin, Sun, Moon, Mail } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
-interface HeroProps {
-  onOpenResume?: () => void;
-}
+export default function Hero() {
+  const { toggleTheme, isDark } = useTheme();
 
-export default function Hero({ onOpenResume }: HeroProps) {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-32 pb-20 overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/[0.05] rounded-full blur-[160px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-secondary/[0.06] rounded-full blur-[140px] -z-10 pointer-events-none" />
-
-      <div className="max-w-5xl mx-auto px-6 w-full text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto"
-        >
-          {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/[0.08] border border-secondary/25 text-secondary text-xs font-mono font-medium mb-8">
-            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-            <span>SOFTWARE ENGINEER · FULL STACK</span>
+    <section className="pt-6 pb-8 sm:pt-8 sm:pb-10 border-b border-hairline bg-transparent">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+        {/* Top Swiss Utility Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 text-xs font-mono text-muted">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="text-primary font-semibold">Software Engineer</span>
+            <span aria-hidden="true">·</span>
+            <span>Full Stack &amp; Backend</span>
+            <span aria-hidden="true">·</span>
+            <span>Karachi, PK (Remote &amp; On-Site Ready)</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-accent font-semibold">Open to Remote &amp; On-Site Roles</span>
           </div>
 
-          <h1 className="massive-title mb-6 text-center leading-tight tracking-tighter text-white">
-            Abdul <span className="text-glow text-accent">Samad</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-200 font-medium max-w-2xl mx-auto mb-3 tracking-tight">
-            Software Engineer building fast, reliable APIs and Shopify apps with Node.js, TypeScript, and PostgreSQL.
-          </p>
-
-          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-text-dim mb-10 leading-relaxed font-normal px-4">
-            I focus on API performance, system design, and secure integrations — from database indexing and query optimization to OAuth flows and webhook pipelines on Google Cloud.
-          </p>
-
-          {/* Action Callouts */}
-          <div className="flex flex-wrap items-center justify-center gap-4 max-w-xl mx-auto">
+          <div className="flex items-center gap-4">
             <a
-              href="#projects"
-              className="px-8 py-3.5 bg-accent-solid text-white text-xs font-bold tracking-widest uppercase hover:bg-accent-solid-hover hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-accent-lg rounded-full text-center"
+              href="https://github.com/ABDLSamaD"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-secondary hover:text-primary transition-colors whitespace-nowrap"
             >
-              View Featured Work
+              <Github size={14} />
+              <span>GitHub</span>
             </a>
-
-            {onOpenResume && (
-              <button
-                onClick={onOpenResume}
-                className="px-8 py-3.5 bg-white/5 border border-white/15 text-white hover:bg-white/10 hover:border-secondary/60 text-xs font-bold tracking-widest uppercase hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 rounded-full flex items-center justify-center gap-2"
-              >
-                <FileText size={14} className="text-secondary" />
-                <span>View & Download CV</span>
-              </button>
-            )}
-
             <a
-              href="#contact"
-              className="px-8 py-3.5 bg-transparent border border-white/10 text-slate-300 hover:text-white hover:border-white/30 text-xs font-bold tracking-widest uppercase transition-all duration-300 rounded-full text-center"
+              href="https://linkedin.com/in/abdul-samad-421793309"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-secondary hover:text-primary transition-colors whitespace-nowrap"
             >
-              Let's Connect
+              <Linkedin size={14} />
+              <span>LinkedIn</span>
             </a>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-hairline bg-surface hover:border-strong text-primary transition-colors whitespace-nowrap cursor-pointer"
+              aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              {isDark ? <Sun size={13} className="text-accent" /> : <Moon size={13} className="text-accent" />}
+              <span>{isDark ? "Light" : "Dark"}</span>
+            </button>
           </div>
-        </motion.div>
+        </div>
 
-        {/* 3 Core Engineering Focus Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-16 max-w-4xl mx-auto">
-          {[
-            {
-              icon: Server,
-              title: "Backend & APIs",
-              desc: "Node.js, Express, TypeScript, scalable REST & GraphQL APIs, concurrency control, OAuth 2.0 & JWT."
-            },
-            {
-              icon: Database,
-              title: "Databases & GCP",
-              desc: "PostgreSQL, MongoDB, Firestore, query indexing, Google App Engine, GCS pipelines & Secret Manager."
-            },
-            {
-              icon: ShoppingBag,
-              title: "Shopify & Systems",
-              desc: "Shopify App Bridge, custom pricing engines, automated webhooks, React.js & Next.js."
-            }
-          ].map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.2 + i * 0.08, ease: "easeOut" }}
-                className="glass p-6 rounded-3xl text-left border-white/5 hover:border-accent/30 hover:-translate-y-1 transition-all duration-300"
+        {/* Compact Swiss Technical Grid Intro Box */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface/95">
+          {/* Left 8 Columns: Concise Editorial Headline & Distinct Actions */}
+          <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.12] text-primary max-w-2xl text-balance mb-3">
+                Building reliable backend systems, APIs, and Shopify apps.
+              </h1>
+              <p className="text-sm sm:text-[15px] text-secondary leading-relaxed max-w-2xl">
+                I diagnose p95/p99 latency spikes, eliminate N+1 database queries, and ship production Shopify merchant apps and PostgreSQL backends with Node.js, TypeScript, and Google Cloud.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-accent-solid hover:bg-accent-hover text-accent-contrast text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
               >
-                <div className="w-10 h-10 bg-accent/10 border border-accent/20 rounded-2xl flex items-center justify-center text-accent mb-4">
-                  <Icon size={18} />
-                </div>
-                <h4 className="text-base font-bold text-white mb-2">{item.title}</h4>
-                <p className="text-xs text-slate-400 leading-relaxed font-normal">{item.desc}</p>
-              </motion.div>
-            );
-          })}
+                <span>Explore Featured Work</span>
+                <ArrowDownRight size={15} />
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border border-hairline bg-elevated hover:border-strong text-primary text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              >
+                <Mail size={14} className="text-accent" />
+                <span>Get in Touch</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right 4 Columns: Strictly Aligned Impact Metrics Ledger */}
+          <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-hairline bg-elevated/45 grid grid-rows-4 divide-y divide-hairline">
+            <div className="px-5 py-3.5 flex items-center justify-between gap-4">
+              <span className="text-xs font-mono text-muted whitespace-nowrap">Shopify Apps Live</span>
+              <span className="text-sm font-bold font-mono tabular-nums text-accent text-right whitespace-nowrap">
+                3 Live (Presia · Varia · Alira)
+              </span>
+            </div>
+            <div className="px-5 py-3.5 flex items-center justify-between gap-4">
+              <span className="text-xs font-mono text-muted whitespace-nowrap">Query Latency Cut</span>
+              <span className="text-sm font-bold font-mono tabular-nums text-primary text-right whitespace-nowrap">
+                30%+ (Indexed Pipelines)
+              </span>
+            </div>
+            <div className="px-5 py-3.5 flex items-center justify-between gap-4">
+              <span className="text-xs font-mono text-muted whitespace-nowrap">Core Focus</span>
+              <span className="text-xs font-mono font-semibold text-primary text-right whitespace-nowrap">
+                p95/p99 APIs · Node · Postgres
+              </span>
+            </div>
+            <div className="px-5 py-3.5 flex items-center justify-between gap-4">
+              <span className="text-xs font-mono text-muted whitespace-nowrap">Current Role</span>
+              <span className="text-xs font-mono font-semibold text-primary text-right truncate">
+                Glacier Agency (Remote)
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

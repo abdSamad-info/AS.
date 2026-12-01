@@ -1,222 +1,129 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { 
-  Server, 
-  ShoppingBag, 
-  Cloud, 
-  Database, 
-  Monitor, 
-  Code2, 
-  Terminal,
-  Layers
-} from "lucide-react";
-
-interface SkillCategory {
-  id: string;
-  title: string;
-  icon: typeof Server;
-  accentColor: string;
-  skills: string[];
+interface CoreTool {
+  name: string;
+  usage: string;
 }
 
-const skillCategories: SkillCategory[] = [
+const dailyStack: CoreTool[] = [
   {
-    id: "backend",
-    title: "Backend & System Architecture",
-    icon: Server,
-    accentColor: "text-blue-400 border-blue-500/20 bg-blue-500/10",
-    skills: [
-      "Node.js", 
-      "Express.js", 
-      "TypeScript", 
-      "JavaScript (ES6+)",
-      "RESTful API Engineering", 
-      "GraphQL Admin API", 
-      "API Latency Profiling", 
-      "Server Scaling & Concurrency", 
-      "OAuth 2.0 & Session Security", 
-      "JWT Authentication"
-    ],
+    name: "TypeScript",
+    usage: "End-to-end strict typing across backend services and React apps",
   },
   {
-    id: "shopify",
-    title: "Shopify Merchant Ecosystem",
-    icon: ShoppingBag,
-    accentColor: "text-emerald-400 border-emerald-500/20 bg-emerald-500/10",
-    skills: [
-      "Shopify App Bridge", 
-      "GraphQL Admin API", 
-      "Custom Pricing Engines", 
-      "Embedded Apps", 
-      "Shopify Billing API", 
-      "Storefront API", 
-      "Theme App Extensions", 
-      "Webhooks Lifecycle Pipelines"
-    ],
+    name: "Node.js & Express",
+    usage: "Production REST/GraphQL APIs, p95/p99 tracing, and webhook pipelines",
   },
   {
-    id: "databases",
-    title: "Databases & Optimization",
-    icon: Database,
-    accentColor: "text-teal-300 border-teal-400/20 bg-teal-400/10",
-    skills: [
-      "PostgreSQL", 
-      "MongoDB", 
-      "Firestore", 
-      "Query Indexing & Optimization", 
-      "Connection Pooling", 
-      "Data Schema Modeling"
-    ],
+    name: "PostgreSQL",
+    usage: "Multi-tenant schema modeling, composite indexing, and connection pooling",
   },
   {
-    id: "cloud",
-    title: "Cloud & DevOps Toolchain",
-    icon: Cloud,
-    accentColor: "text-cyan-400 border-cyan-500/20 bg-cyan-500/10",
-    skills: [
-      "Google Cloud Platform (GCP)", 
-      "Google App Engine", 
-      "Google Cloud Storage (GCS)", 
-      "Secret Manager", 
-      "Docker", 
-      "Git & GitHub", 
-      "GitHub Actions (CI/CD)", 
-      "Postman", 
-      "Health & Uptime Monitoring"
-    ],
+    name: "Shopify Platform",
+    usage: "App Bridge, GraphQL Admin & Billing APIs, OAuth 2.0, and HMAC webhooks",
   },
   {
-    id: "frontend",
-    title: "Frontend Engineering",
-    icon: Monitor,
-    accentColor: "text-purple-400 border-purple-500/20 bg-purple-500/10",
-    skills: [
-      "React.js", 
-      "Next.js", 
-      "TypeScript", 
-      "Tailwind CSS", 
-      "Material UI", 
-      "Component Architecture", 
-      "HTML5 & CSS3",
-      "Vite"
-    ],
+    name: "React & Next.js",
+    usage: "Embedded Shopify merchant dashboards and full-stack web interfaces",
+  },
+  {
+    name: "Google Cloud (GCP)",
+    usage: "App Engine deployments, Cloud SQL, Cloud Storage pipelines, Secret Manager",
+  },
+];
+
+const familiarStack: CoreTool[] = [
+  {
+    name: "MongoDB",
+    usage: "Aggregation pipelines, compound indexes, and atomic concurrency locks",
+  },
+  {
+    name: "OAuth 2.0 & JWT",
+    usage: "Session tokens, HttpOnly/SameSite cookies, OTP, and RBAC authorization",
+  },
+  {
+    name: "Firestore",
+    usage: "Per-shop merchant widget configuration and real-time document sync",
+  },
+  {
+    name: "Socket.io",
+    usage: "Low-latency WebSocket event channels for live messaging and tickets",
+  },
+  {
+    name: "Docker",
+    usage: "Containerized backend packaging and reproducible runtime environments",
+  },
+  {
+    name: "Electron",
+    usage: "Desktop IPC architectures and offline-first local JSON persistence",
   },
 ];
 
 export default function Skills() {
-  const [selectedFilter, setSelectedFilter] = useState<string>("all");
-
-  const filterTabs = [
-    { id: "all", label: "All Tools" },
-    { id: "backend", label: "Backend" },
-    { id: "shopify", label: "Shopify" },
-    { id: "databases", label: "Databases" },
-    { id: "cloud", label: "Cloud & DevOps" },
-    { id: "frontend", label: "Frontend" },
-  ];
-
-  const displayedCategories = selectedFilter === "all"
-    ? skillCategories
-    : skillCategories.filter((c) => c.id === selectedFilter);
-
   return (
-    <section id="skills" className="py-20 relative overflow-hidden bg-[#07070b]/60">
-      {/* Background radial highlight */}
-      <div className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[140px] -z-10 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-10"
-        >
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent font-mono text-xs font-semibold mb-3">
-            <Layers size={13} />
-            <span>[ 04 ] CORE TECHNICAL TOOLS</span>
+    <section id="skills" className="py-16 sm:py-20 border-b border-hairline bg-transparent">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-mono text-accent font-semibold mb-2">
+              04. Technical Stack · 12 Core Tools
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-primary">
+              Production Stack &amp; Supporting Tools
+            </h2>
           </div>
-          <h3 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter text-white">
-            Core Tools I Use in Production
-          </h3>
-          <p className="max-w-xl mx-auto text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
-            A focused breakdown of languages, frameworks, cloud services, and e-commerce APIs I engineer with daily to ship reliable, high-performance web systems.
+          <p className="max-w-md text-sm text-secondary leading-relaxed">
+            Focused on the 12 core technologies I ship and maintain in production — split between daily drivers and supporting infrastructure.
           </p>
-        </motion.div>
-
-        {/* Quick Filter Tabs */}
-        <div className="flex items-center justify-center gap-2 flex-wrap mb-10">
-          {filterTabs.map((tab) => {
-            const isActive = selectedFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setSelectedFilter(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
-                  isActive
-                    ? "bg-accent-solid text-white shadow-accent"
-                    : "bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/10 border border-white/5"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
         </div>
 
-        {/* Compact, Clean Skill Category Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <AnimatePresence mode="popLayout">
-            {displayedCategories.map((category, index) => {
-              const Icon = category.icon;
-              return (
-                <motion.div
-                  key={category.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, delay: index * 0.04 }}
-                  className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-accent/30 hover:bg-white/[0.03] transition-all duration-300 flex flex-col justify-between"
-                >
-                  {/* Category Header */}
-                  <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-white/5">
-                    <div className="flex items-center gap-2.5">
-                      <div className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${category.accentColor}`}>
-                        <Icon size={15} />
-                      </div>
-                      <h4 className="text-sm font-bold text-white tracking-tight">
-                        {category.title}
-                      </h4>
-                    </div>
-                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-400 shrink-0">
-                      {category.skills.length}
-                    </span>
-                  </div>
+        {/* Balanced 2-Column Swiss Hairline Matrix (6 + 6 = 12 Core Tools, Zero Empty Cells) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 border border-hairline bg-surface/95 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+          {/* Column 1: Daily Production Stack */}
+          <div className="flex flex-col">
+            <div className="px-6 py-4 border-b border-hairline bg-elevated/45 flex items-center justify-between gap-3">
+              <h3 className="text-sm font-bold text-primary">
+                <span className="font-mono text-accent mr-2 tabular-nums">01.</span>
+                Daily Production Stack
+              </h3>
+              <span className="text-xs font-mono tabular-nums text-muted">6 Core</span>
+            </div>
 
-                  {/* Skills Tag Pills */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {category.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300 bg-white/[0.025] hover:bg-accent/10 border border-white/5 hover:border-accent/30 hover:text-white transition-all duration-150 cursor-default flex items-center gap-1.5"
-                      >
-                        <span className="w-1 h-1 rounded-full bg-accent/60" />
-                        <span>{skill}</span>
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </div>
+            <ul className="divide-y divide-hairline flex-1">
+              {dailyStack.map((tool) => (
+                <li key={tool.name} className="px-6 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+                  <span className="text-xs sm:text-sm font-mono font-semibold text-primary shrink-0">
+                    {tool.name}
+                  </span>
+                  <span className="text-xs text-secondary sm:text-right leading-relaxed">
+                    {tool.usage}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* Bottom Production Toolchain Note */}
-        <div className="mt-8 text-center">
-          <p className="text-xs font-mono text-slate-500">
-            Curated production toolchain engineered across active client and commercial systems
-          </p>
+          {/* Column 2: Familiar & Supporting */}
+          <div className="flex flex-col">
+            <div className="px-6 py-4 border-b border-hairline bg-elevated/45 flex items-center justify-between gap-3">
+              <h3 className="text-sm font-bold text-primary">
+                <span className="font-mono text-accent mr-2 tabular-nums">02.</span>
+                Familiar &amp; Supporting
+              </h3>
+              <span className="text-xs font-mono tabular-nums text-muted">6 Tools</span>
+            </div>
+
+            <ul className="divide-y divide-hairline flex-1">
+              {familiarStack.map((tool) => (
+                <li key={tool.name} className="px-6 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+                  <span className="text-xs sm:text-sm font-mono font-semibold text-primary shrink-0">
+                    {tool.name}
+                  </span>
+                  <span className="text-xs text-secondary sm:text-right leading-relaxed">
+                    {tool.usage}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -78,15 +78,16 @@ let currentProfileConfig: ProfileExperienceConfig = {
   location: "Toronto, Canada (Remote)",
   period: "May 2025 – Present",
   experienceBullets: [
-    "Daily engineering, latency profiling, and throughput optimization for production REST & GraphQL APIs, reducing server overhead and managing concurrency spikes.",
-    "Active production development of Shopify custom apps, App Bridge interfaces, complex pricing engines, and automated webhook pipelines at Glacier Agency.",
-    "Database query indexing and connection pool tuning across PostgreSQL & MongoDB, ensuring fast queries and zero-downtime reliability under heavy I/O.",
+    "Diagnose p95/p99 latency spikes in production REST & GraphQL APIs: trace slow endpoints, remove in-loop DB reads/writes and repeated queries, and add missing PostgreSQL/MongoDB indexes and caching.",
+    "Own and ship live Shopify apps (Presia, Varia) and contribute to Alira — building App Bridge embedded dashboards, optical pricing engines, Billing GraphQL quota enforcement, and HMAC-verified webhook pipelines.",
+    "Design multi-tenant PostgreSQL & MongoDB schemas with composite indexing and connection pooling, cutting concurrent availability query latency by 30%+.",
+    "Implement OAuth 2.0, JWT, and HttpOnly session authentication flows alongside automated Google Cloud Storage upload pipelines and App Engine deployments.",
   ],
   education: {
     degree: "BS in Computer Science",
-    period: "2020 – 2023",
+    period: "Jan 2020 – Dec 2023",
     institution: "University of Sindh, Jamshoro",
-    grade: "CGPA: 3.1 / 4.0",
+    grade: "",
   },
 };
 

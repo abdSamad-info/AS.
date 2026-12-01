@@ -1,111 +1,124 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
    MASTER GLOBAL THEME PALETTE — SINGLE SOURCE OF TRUTH
-   Change ONLY these variables to retheme the entire portfolio (Dark + Light,
-   buttons, badges, glows, borders, shadows, scrollbars, logo SVG & 3D trail).
-   Primary:   Electric Blue
-   Secondary: Champagne Gold
+   Monochrome Graphite + Crisp Blue Accents (Dark & Light Modes)
+   Update these palette variables to retheme the entire site consistently.
    ========================================================================== */
 :root {
-  /* Primary Accent — Electric Blue */
-  --palette-deep: #091747;    /* Deepest shade (ambient depth & dark stops) */
-  --palette-dark: #0B38D6;    /* Rich dark accent (hover states & SVG depth) */
-  --palette-mid: #0057FF;     /* Primary solid accent (buttons, active tabs, light-mode text) */
-  --palette-bright: #2E8BFF;  /* Luminous highlight (dark-mode accents, icons, glows) */
+  /* Crisp Blue Focal Accent Scale */
+  --palette-blue-deep: #1E3A8A;
+  --palette-blue-dark: #1D4ED8;
+  --palette-blue-mid: #2563EB;
+  --palette-blue-bright: #3B82F6;
 
-  /* Secondary Accent — Champagne Gold */
-  --secondary-deep: #2E1A05;   /* Deep bronze shadow */
-  --secondary-dark: #5C3311;   /* Rich warm bronze */
-  --secondary-mid: #A66B2E;    /* Solid champagne gold (light-mode & warm depth) */
-  --secondary-bright: #D1A450; /* Luminous champagne gold (badges, honors, highlights) */
+  /* Default Dark Mode — Monochrome Graphite */
+  --bg-canvas: #090A0D;
+  --bg-surface: #111318;
+  --bg-elevated: #181B22;
+  --bg-subtle: #14171F;
+
+  --border-hairline: #232730;
+  --border-strong: #323846;
+
+  --text-primary: #F4F4F6;
+  --text-secondary: #A1A7B3;
+  --text-muted: #6E7582;
+
+  --accent-color: var(--palette-blue-bright);
+  --accent-solid-color: var(--palette-blue-mid);
+  --accent-hover-color: var(--palette-blue-dark);
+  --accent-soft-color: color-mix(in srgb, var(--palette-blue-bright) 12%, transparent);
+  --accent-contrast-color: #FFFFFF;
+}
+
+html.light {
+  /* Clean Neutral Light Mode — Off-White + Deep Graphite Ink + Cobalt Blue */
+  --bg-canvas: #F8F9FB;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --bg-subtle: #F8FAFC;
+
+  --border-hairline: #D8DCE3;
+  --border-strong: #94A3B8;
+
+  --text-primary: #090D16;
+  --text-secondary: #1E293B;
+  --text-muted: #475569;
+
+  --accent-color: var(--palette-blue-mid);
+  --accent-solid-color: var(--palette-blue-mid);
+  --accent-hover-color: var(--palette-blue-dark);
+  --accent-soft-color: color-mix(in srgb, var(--palette-blue-mid) 10%, transparent);
+  --accent-contrast-color: #FFFFFF;
 }
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Neutral Dark Canvas + Global Dynamic Primary & Secondary Tokens */
-  --color-bg: #050505;
-  --color-surface: #0b0c13;
-  --color-surface-elevated: #12141f;
+  /* Semantic Surface Tokens */
+  --color-canvas: var(--bg-canvas);
+  --color-bg: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
 
-  /* Primary Tokens (Electric Blue) */
-  --color-accent: var(--palette-bright);
-  --color-accent-solid: var(--palette-mid);
-  --color-accent-solid-hover: color-mix(in srgb, var(--palette-mid) 62%, var(--palette-bright));
-  --color-accent-deep: var(--palette-deep);
-  --color-accent-dark: var(--palette-dark);
-  --color-accent-mid: var(--palette-mid);
-  --color-accent-glow: color-mix(in srgb, var(--palette-bright) 18%, transparent);
+  /* Semantic Hairline Borders */
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
 
-  /* Secondary Tokens (Champagne Gold) */
-  --color-secondary: var(--secondary-bright);
-  --color-secondary-solid: var(--secondary-mid);
-  --color-secondary-dark: var(--secondary-dark);
-  --color-secondary-deep: var(--secondary-deep);
-  --color-secondary-glow: color-mix(in srgb, var(--secondary-bright) 18%, transparent);
+  /* Semantic Typography Tokens */
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-text-dim: var(--text-muted);
 
-  --color-glass: rgba(255, 255, 255, 0.03);
-  --color-glass-border: rgba(255, 255, 255, 0.08);
-  --color-text-dim: #888888;
-
-  --animate-spin-slow: spin 15s linear infinite;
+  /* Focal Accent Tokens */
+  --color-accent: var(--accent-color);
+  --color-accent-solid: var(--accent-solid-color);
+  --color-accent-solid-hover: var(--accent-hover-color);
+  --color-accent-hover: var(--accent-hover-color);
+  --color-accent-soft: var(--accent-soft-color);
+  --color-accent-contrast: var(--accent-contrast-color);
 }
 
 @layer base {
-  body {
-    @apply bg-bg text-white antialiased selection:bg-accent/30 font-sans;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans tracking-tight;
+    font-family: var(--font-sans);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
-  .glass {
-    @apply bg-glass backdrop-blur-md border border-glass-border;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  .text-glow {
-    text-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 45%, transparent);
-  }
-
-  /* Dynamic Global Accent Shadows (auto-sync with --palette-* & --secondary-*) */
-  .shadow-accent-sm {
-    box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 55%, transparent);
-  }
-
-  .shadow-accent {
-    box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 32%, transparent);
-  }
-
-  .shadow-accent-lg {
-    box-shadow: 0 0 28px color-mix(in srgb, var(--color-accent) 35%, transparent);
-  }
-
-  .shadow-accent-card {
-    box-shadow: 0 10px 30px color-mix(in srgb, var(--color-accent) 18%, transparent);
-  }
-
-  .shadow-secondary-sm {
-    box-shadow: 0 0 12px color-mix(in srgb, var(--color-secondary) 45%, transparent);
-  }
-
-  .meta-label {
-    @apply text-[10px] uppercase tracking-[0.4em] font-sans font-bold text-accent;
-  }
-
-  .massive-title {
-    @apply text-6xl md:text-[5rem] lg:text-[7rem] leading-[0.85] font-sans font-black tracking-[-0.05em] uppercase;
-  }
-
-  /* Accessibility & Focus-Visible Styles */
-  :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  .text-balance {
+    text-wrap: balance;
   }
 }
 
@@ -126,227 +139,59 @@
 
 .skeleton-shimmer::after {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   transform: translateX(-100%);
   background-image: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.04) 20%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0.04) 80%,
-    rgba(255, 255, 255, 0) 100%
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
   );
-  animation: skeleton-shimmer 1.8s infinite;
+  animation: skeleton-shimmer 1.6s infinite;
   content: "";
 }
 
 html.light .skeleton-shimmer::after {
   background-image: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0) 0,
-    rgba(0, 0, 0, 0.03) 20%,
-    rgba(0, 0, 0, 0.08) 50%,
-    rgba(0, 0, 0, 0.03) 80%,
-    rgba(0, 0, 0, 0) 100%
+    transparent 0%,
+    rgba(15, 23, 42, 0.05) 50%,
+    transparent 100%
   );
 }
 
-html.light :focus-visible {
-  --tw-ring-offset-color: #f8fafc !important;
-}
-
-/* ==========================================================================
-   CLEAN NEUTRAL LIGHT THEME (Inherits Primary & Secondary Global Variables)
-   ========================================================================== */
-html.light {
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #f1f5f9;
-
-  --color-accent: var(--palette-mid);
-  --color-accent-solid: var(--palette-mid);
-  --color-accent-solid-hover: var(--palette-dark);
-  --color-accent-glow: color-mix(in srgb, var(--palette-mid) 15%, transparent);
-
-  --color-secondary: color-mix(in srgb, var(--secondary-mid) 82%, var(--secondary-dark));
-  --color-secondary-solid: var(--secondary-mid);
-  --color-secondary-glow: color-mix(in srgb, var(--secondary-mid) 14%, transparent);
-
-  --color-glass: rgba(255, 255, 255, 0.94);
-  --color-glass-border: rgba(15, 23, 42, 0.1);
-  --color-text-dim: #475569;
-}
-
-html.light body {
-  background-color: var(--color-bg) !important;
-  color: #0f172a !important;
-}
-
-html.light .glass {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border-color: rgba(15, 23, 42, 0.1) !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
-}
-
-html.light .text-white {
-  color: #0f172a !important;
-}
-
-html.light .text-slate-200,
-html.light .text-slate-300,
-html.light .text-slate-400 {
-  color: #334155 !important;
-}
-
-html.light .text-slate-500 {
-  color: #64748b !important;
-}
-
-html.light .text-text-dim {
-  color: #475569 !important;
-}
-
-/* Surfaces & Containers */
-html.light .bg-surface {
-  background-color: #ffffff !important;
-}
-
-html.light .bg-surface\/95,
-html.light .bg-surface\/90 {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-}
-
-html.light .bg-surface-elevated {
-  background-color: #f1f5f9 !important;
-}
-
-html.light .bg-bg\/60,
-html.light .bg-bg\/70,
-html.light .bg-bg\/85,
-html.light .bg-bg\/95 {
-  background-color: rgba(248, 250, 252, 0.95) !important;
-}
-
-html.light .bg-white\/\[0\.02\],
-html.light .bg-white\/\[0\.025\],
-html.light .bg-white\/\[0\.03\],
-html.light .bg-white\/5 {
-  background-color: #f1f5f9 !important;
-}
-
-html.light .bg-white\/10 {
-  background-color: #e2e8f0 !important;
-}
-
-html.light .bg-white\/\[0\.04\] {
-  background-color: #f8fafc !important;
-}
-
-/* Borders */
-html.light .border-white\/5,
-html.light .border-white\/10,
-html.light .border-white\/15,
-html.light .border-white\/20,
-html.light .border-glass-border {
-  border-color: rgba(15, 23, 42, 0.1) !important;
-}
-
-/* Input Fields */
-html.light input,
-html.light textarea {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-
-html.light input::placeholder,
-html.light textarea::placeholder {
-  color: #94a3b8 !important;
-}
-
-html.light input:focus,
-html.light textarea:focus {
-  border-color: var(--color-accent-solid) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-solid) 18%, transparent) !important;
-}
-
-/* Retain high-contrast white text on solid accent buttons */
-html.light .bg-accent-solid,
-html.light button.bg-accent-solid,
-html.light a.bg-accent-solid,
-html.light .bg-accent,
-html.light button.bg-accent,
-html.light a.bg-accent {
-  background-color: var(--color-accent-solid) !important;
-  color: #ffffff !important;
-}
-
-html.light .bg-accent-solid:hover,
-html.light button.bg-accent-solid:hover,
-html.light a.bg-accent-solid:hover {
-  background-color: var(--color-accent-solid-hover) !important;
-  color: #ffffff !important;
-}
-
-html.light .bg-accent-solid span,
-html.light button.bg-accent-solid span,
-html.light a.bg-accent-solid span,
-html.light .bg-accent span,
-html.light button.bg-accent span,
-html.light a.bg-accent span {
-  color: #ffffff !important;
-}
-
-html.light .text-glow {
-  text-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 22%, transparent);
-}
-
-/* Custom scrollbar (auto-syncs with global palette) */
+/* Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-transparent;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
-  border-radius: 9999px;
-  transition: background-color 0.2s;
+  background-color: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in srgb, var(--color-accent) 46%, transparent);
-}
-
-html.light ::-webkit-scrollbar-thumb {
-  background-color: rgba(15, 23, 42, 0.18);
-}
-
-html.light ::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in srgb, var(--color-accent-solid) 48%, transparent);
+  background-color: color-mix(in srgb, var(--accent-color) 55%, transparent);
 }
 
 /* Optimized Print Styling */
 @media print {
   body {
     background: #ffffff !important;
-    color: #111827 !important;
+    color: #0f172a !important;
   }
 
-  nav, footer, .pointer-events-none, #back-to-top, button {
+  header, nav, footer, #back-to-top, button {
     display: none !important;
   }
 
   #printable-resume {
     background: #ffffff !important;
-    color: #111827 !important;
+    color: #0f172a !important;
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
@@ -356,8 +201,7 @@ html.light ::-webkit-scrollbar-thumb:hover {
   #printable-resume h2,
   #printable-resume h3,
   #printable-resume h4,
-  #printable-resume strong,
-  #printable-resume span.text-white {
+  #printable-resume strong {
     color: #0f172a !important;
   }
 
@@ -365,11 +209,5 @@ html.light ::-webkit-scrollbar-thumb:hover {
   #printable-resume span,
   #printable-resume li {
     color: #334155 !important;
-  }
-
-  #printable-resume div.border,
-  #printable-resume div.border-b {
-    border-color: #e2e8f0 !important;
-    background: transparent !important;
   }
 }

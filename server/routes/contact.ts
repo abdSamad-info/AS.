@@ -8,9 +8,30 @@ import { validateInquiryEmail } from "../utils/emailValidator.js";
 const router = Router();
 
 router.post("/contact", contactLimiter, async (req, res) => {
-  const { name, email, message } = req.body;
+  const { name, email, message, website, formStartedAt } = req.body;
   const clientIp = getClientIp(req);
   const userAgent = (req.headers["user-agent"] || "Unknown").substring(0, 200);
+
+  // Anti-spam Layer 1: Honeypot field trap (hidden from real users, auto-filled by bots)
+  if (typeof website === "string" && website.trim().length > 0) {
+    logSecurityEvent("FORM_SUBMISSION", clientIp, "Blocked bot submission via honeypot field", "warning");
+    return res.json({
+      success: true,
+      message: "Thank you! Your message has been received.",
+      delivered: false,
+    });
+  }
+
+  // Anti-spam Layer 2: Minimum human interaction elapsed time check (>= 1.5s)
+  if (typeof formStartedAt === "number" && Number.isFinite(formStartedAt)) {
+    const elapsedMs = Date.now() - formStartedAt;
+    if (elapsedMs >= 0 && elapsedMs < 1500) {
+      logSecurityEvent("FORM_SUBMISSION", clientIp, `Blocked fast bot submission (${elapsedMs}ms)`, "warning");
+      return res.status(429).json({
+        error: "Submission rejected. Please review your message and try again.",
+      });
+    }
+  }
 
   // Sanitize & Validate Inputs
   const cleanName = typeof name === "string" ? name.trim().substring(0, 100) : "";

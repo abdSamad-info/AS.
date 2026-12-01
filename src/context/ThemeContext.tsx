@@ -31,11 +31,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (theme === "light") {
       root.classList.add("light");
       root.classList.remove("dark");
-      metaTheme?.setAttribute("content", "#f8fafc");
+      metaTheme?.setAttribute("content", "#FAFAFA");
     } else {
       root.classList.add("dark");
       root.classList.remove("light");
-      metaTheme?.setAttribute("content", "#06070b");
+      metaTheme?.setAttribute("content", "#090A0D");
     }
     localStorage.setItem("theme", theme);
   }, [theme]);

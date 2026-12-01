@@ -1,324 +1,164 @@
-import { motion, AnimatePresence } from "motion/react";
-import { Github, Linkedin, Mail, Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, FileText } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useTheme } from "../context/ThemeContext";
-import Logo from "./Logo";
 
 const navLinks = [
+  { name: "Work", href: "#projects" },
   { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Core Skills", href: "#skills" },
+  { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];
 
-export default function Navbar() {
+interface NavbarProps {
+  onOpenResume?: () => void;
+}
+
+export default function Navbar({ onOpenResume }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { toggleTheme, isDark } = useTheme();
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-
+    document.body.style.overflow = isOpen ? "hidden" : "unset";
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
-      }
+      if (e.key === "Escape" && isOpen) setIsOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
-
     return () => {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
-        isOpen
-          ? "bg-transparent py-2.5 sm:py-3"
-          : scrolled
-            ? isDark
-              ? "bg-[#06070c]/85 backdrop-blur-xl border-b border-white/10 py-2.5 sm:py-3 shadow-lg shadow-black/20"
-              : "bg-white/95 backdrop-blur-xl border-b border-slate-200/90 py-2.5 sm:py-3 shadow-sm shadow-slate-200/50"
-            : "bg-transparent py-3.5 sm:py-4"
-      }`}
-    >
-      {/* Constrained container width: 700px on tablet/md, max-w-5xl on desktop */}
-      <div className="w-full max-w-[700px] lg:max-w-5xl mx-auto px-4 sm:px-6 flex justify-between items-center">
-        <motion.a
+    <header className="sticky top-0 z-[100] h-16 bg-canvas/95 border-b border-hairline">
+      {/* Strict 3-Zone Top Bar Contract separated by gap-8 */}
+      <div className="max-w-7xl mx-auto h-full px-5 sm:px-6 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <a
           href="#"
-          initial={{ opacity: 0, x: -15 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="focus-visible:ring-2 focus-visible:ring-accent rounded-xl outline-none"
+          className="text-base sm:text-lg font-bold tracking-tight text-primary hover:text-accent transition-colors whitespace-nowrap shrink-0"
           aria-label="Abdul Samad Portfolio Homepage"
         >
-          <Logo size="md" />
-        </motion.a>
+          Abdul Samad
+        </a>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-          {navLinks.map((link, i) => (
-            <motion.a
+        {/* Zone 2: Clean Single-Line Navigation Links */}
+        <nav className="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
+          {navLinks.map((link) => (
+            <a
               key={link.name}
               href={link.href}
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-              className={`text-xs uppercase tracking-widest font-semibold transition-colors flex items-center gap-1.5 group ${
-                isDark
-                  ? "text-slate-300 hover:text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
+              className="text-sm font-medium text-secondary hover:text-primary underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
             >
-              <span className="w-1.5 h-1.5 rounded-full border border-current group-hover:bg-accent group-hover:border-accent transition-all" />
               {link.name}
-            </motion.a>
+            </a>
           ))}
+        </nav>
 
-          {/* Desktop Single Theme Switcher Toggle */}
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            onClick={toggleTheme}
-            className={`p-2 rounded-xl border transition-all active:scale-95 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-accent outline-none ${
-              isDark
-                ? "bg-white/5 hover:bg-white/10 border-white/10 text-slate-300 hover:text-accent"
-                : "bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700 hover:text-accent shadow-xs"
-            }`}
-            title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          >
-            {isDark ? (
-              <Sun size={16} className="text-amber-300 hover:rotate-45 transition-transform" />
-            ) : (
-              <Moon size={16} className="text-accent hover:-rotate-12 transition-transform" />
-            )}
-          </motion.button>
-
-          {/* Social icons */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className={`flex items-center space-x-3.5 border-l pl-5 ${
-              isDark ? "border-white/10" : "border-slate-200"
-            }`}
-          >
-            <a
-              href="https://github.com/ABDLSamaD"
-              target="_blank"
-              rel="noreferrer"
-              className={`transition-colors focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 ${
-                isDark ? "text-slate-400 hover:text-white" : "text-slate-500 hover:text-slate-900"
-              }`}
-              title="GitHub Profile"
-              aria-label="GitHub Profile"
-            >
-              <Github size={17} />
-            </a>
-            <a
-              href="https://linkedin.com/in/abdul-samad-421793309"
-              target="_blank"
-              rel="noreferrer"
-              className={`transition-colors focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 ${
-                isDark ? "text-slate-400 hover:text-white" : "text-slate-500 hover:text-slate-900"
-              }`}
-              title="LinkedIn Profile"
-              aria-label="LinkedIn Profile"
-            >
-              <Linkedin size={17} />
-            </a>
-          </motion.div>
-        </div>
-
-        {/* Mobile Top Bar Action (ONLY Hamburger Button) */}
-        <div className="flex md:hidden items-center">
-          {!isOpen && (
+        {/* Zone 3: Single Primary Action on Desktop, Menu Toggle on Mobile */}
+        <div className="flex items-center gap-3 shrink-0">
+          {onOpenResume ? (
             <button
-              onClick={() => setIsOpen(true)}
-              className={`w-9 h-9 flex items-center justify-center border rounded-xl transition-colors active:scale-95 shadow-xs focus-visible:ring-2 focus-visible:ring-accent outline-none ${
-                isDark
-                  ? "border-white/15 bg-white/5 hover:bg-white/10 text-white"
-                  : "border-slate-200 bg-white hover:bg-slate-100 text-slate-800 shadow-sm"
-              }`}
-              aria-label="Open main navigation menu"
-              aria-expanded={false}
-              aria-controls="mobile-menu-drawer"
+              type="button"
+              onClick={onOpenResume}
+              className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-md bg-accent-solid hover:bg-accent-hover text-accent-contrast text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Menu size={19} />
+              <FileText size={14} />
+              <span>Resume</span>
             </button>
+          ) : (
+            <a
+              href="#contact"
+              className="hidden md:inline-flex items-center px-4 py-2 rounded-md bg-accent-solid hover:bg-accent-hover text-accent-contrast text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            >
+              Contact
+            </a>
           )}
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-md border border-hairline bg-surface text-primary hover:border-strong transition-colors"
+            aria-label="Open navigation menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu-drawer"
+          >
+            <Menu size={18} />
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="mobile-menu-drawer"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className={`fixed inset-0 z-[120] md:hidden flex flex-col p-6 overflow-y-auto ${
-              isDark
-                ? "bg-[#06070c]/98 backdrop-blur-2xl text-white"
-                : "bg-white/98 backdrop-blur-2xl text-slate-900 shadow-2xl"
-            }`}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile Navigation Menu"
-          >
-            {/* Drawer Top Header (Logo + Close Button) */}
-            <div className={`flex items-center justify-between pb-4 border-b mb-6 shrink-0 ${
-              isDark ? "border-white/10" : "border-slate-200"
-            }`}>
-              <a
-                href="#"
-                onClick={() => setIsOpen(false)}
-                className="focus-visible:ring-2 focus-visible:ring-accent rounded-xl outline-none"
-                aria-label="Abdul Samad Portfolio Homepage"
-              >
-                <Logo size="md" />
-              </a>
-
-              <button
-                onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all active:scale-95 shadow-xs focus-visible:ring-2 focus-visible:ring-accent outline-none ${
-                  isDark
-                    ? "bg-white/10 hover:bg-white/20 border-white/15 text-white"
-                    : "bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-800"
-                }`}
-                aria-label="Close menu"
-              >
-                <X size={15} className="text-accent" />
-                <span>Close</span>
-              </button>
-            </div>
-
-            {/* Navigation Links in Center */}
-            <nav className="flex flex-col gap-2 mb-auto">
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04 + i * 0.03 }}
-                  className={`text-xl sm:text-2xl font-bold uppercase tracking-tight transition-colors flex items-center justify-between py-3 px-3.5 rounded-xl border-b active:scale-[0.99] ${
-                    isDark
-                      ? "text-white hover:text-accent hover:bg-white/5 border-white/5"
-                      : "text-slate-800 hover:text-accent hover:bg-slate-100 border-slate-100"
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  <span className="text-xs font-mono text-accent font-normal">0{i + 1}</span>
-                </motion.a>
-              ))}
-            </nav>
-
-            {/* Bottom Section: Single Theme Toggle + Socials + Info */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
-              className={`pt-5 border-t flex flex-col gap-4 mt-6 shrink-0 ${
-                isDark ? "border-white/10" : "border-slate-200"
-              }`}
+      {/* Mobile Navigation Drawer */}
+      {isOpen && (
+        <div
+          id="mobile-menu-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className="fixed inset-0 z-[120] md:hidden bg-canvas text-primary flex flex-col p-6 overflow-y-auto"
+        >
+          <div className="flex items-center justify-between pb-4 border-b border-hairline mb-6">
+            <a
+              href="#"
+              onClick={() => setIsOpen(false)}
+              className="text-lg font-bold tracking-tight text-primary whitespace-nowrap"
             >
-              {/* Single Simple Light/Dark Mode Toggle Button */}
+              Abdul Samad
+            </a>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="w-10 h-10 rounded-md border border-hairline bg-surface flex items-center justify-center text-primary"
+              aria-label="Close navigation menu"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          <nav className="flex flex-col divide-y divide-hairline border-y border-hairline mb-auto">
+            {navLinks.map((link, i) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-between py-4 text-lg font-semibold text-primary hover:text-accent transition-colors"
+              >
+                <span>{link.name}</span>
+                <span className="text-xs font-mono tabular-nums text-muted">0{i + 1}</span>
+              </a>
+            ))}
+          </nav>
+
+          <div className="pt-6 space-y-3">
+            {onOpenResume && (
               <button
                 type="button"
-                onClick={toggleTheme}
-                className={`w-full flex items-center justify-between py-3 px-4 rounded-xl border text-xs font-semibold transition-all active:scale-[0.98] ${
-                  isDark
-                    ? "bg-white/5 hover:bg-white/10 border-white/10 text-slate-200"
-                    : "bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-800"
-                }`}
-                aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenResume();
+                }}
+                className="w-full py-3 px-4 rounded-md bg-accent-solid hover:bg-accent-hover text-accent-contrast text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
               >
-                <div className="flex items-center gap-2.5">
-                  {isDark ? (
-                    <Sun size={16} className="text-amber-300" />
-                  ) : (
-                    <Moon size={16} className="text-accent" />
-                  )}
-                  <span>{isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
-                </div>
-                <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-md ${
-                  isDark ? "bg-accent/20 text-accent" : "bg-accent-solid text-white"
-                }`}>
-                  {isDark ? "Dark Active" : "Light Active"}
-                </span>
+                <FileText size={16} />
+                <span>View &amp; Download Resume</span>
               </button>
+            )}
 
-              {/* Social Links & Info */}
-              <div className="flex items-center justify-between">
-                <div className="flex gap-2.5">
-                  <a
-                    href="https://github.com/ABDLSamaD"
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
-                      isDark
-                        ? "bg-white/5 border-white/10 text-white hover:text-accent hover:border-accent/40"
-                        : "bg-slate-100 border-slate-200 text-slate-700 hover:text-accent hover:border-accent/40"
-                    }`}
-                    title="GitHub Profile"
-                    aria-label="GitHub Profile"
-                  >
-                    <Github size={16} />
-                  </a>
-                  <a
-                    href="https://linkedin.com/in/abdul-samad-421793309"
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
-                      isDark
-                        ? "bg-white/5 border-white/10 text-white hover:text-accent hover:border-accent/40"
-                        : "bg-slate-100 border-slate-200 text-slate-700 hover:text-accent hover:border-accent/40"
-                    }`}
-                    title="LinkedIn Profile"
-                    aria-label="LinkedIn Profile"
-                  >
-                    <Linkedin size={16} />
-                  </a>
-                  <a
-                    href="mailto:samadpakhtoon09@gmail.com"
-                    className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
-                      isDark
-                        ? "bg-white/5 border-white/10 text-white hover:text-accent hover:border-accent/40"
-                        : "bg-slate-100 border-slate-200 text-slate-700 hover:text-accent hover:border-accent/40"
-                    }`}
-                    title="Email"
-                    aria-label="Email"
-                  >
-                    <Mail size={16} />
-                  </a>
-                </div>
-
-                <p className={`text-[10px] uppercase tracking-widest font-mono ${
-                  isDark ? "text-slate-400" : "text-slate-500"
-                }`}>
-                  Abdul Samad
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-full py-3 px-4 rounded-md border border-hairline bg-surface text-primary text-sm font-medium flex items-center justify-between transition-colors"
+            >
+              <span>Theme Mode</span>
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-accent">
+                {isDark ? <Sun size={15} /> : <Moon size={15} />}
+                <span>{isDark ? "Dark Graphite" : "Light Clean"}</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
