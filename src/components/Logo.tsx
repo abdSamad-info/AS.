@@ -46,38 +46,38 @@ export default function Logo({ size = "md", showText = true, className = "", sub
             aria-label="Abdul Samad AS Logo"
           >
             <defs>
-              {/* Primary Electric Gradient */}
-              <linearGradient id="logo-blue-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#3d5afe" />
-                <stop offset="60%" stopColor="#4f46e5" />
-                <stop offset="100%" stopColor="#00e5ff" />
+              {/* Primary Dynamic Palette Gradient */}
+              <linearGradient id="logo-accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="var(--palette-dark)" />
+                <stop offset="55%" stopColor="var(--palette-mid)" />
+                <stop offset="100%" stopColor="var(--palette-bright)" />
               </linearGradient>
 
-              {/* Cyan Highlight Gradient */}
-              <linearGradient id="logo-cyan-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#00e5ff" />
-                <stop offset="100%" stopColor="#38bdf8" />
+              {/* Secondary Champagne Gold Highlight Gradient */}
+              <linearGradient id="logo-secondary-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--secondary-mid)" />
+                <stop offset="100%" stopColor="var(--secondary-bright)" />
               </linearGradient>
             </defs>
 
             {/* Left Bracket / Chevron for Tech Context */}
             <path
               d="M 19 32 L 9 50 L 19 68"
-              stroke="url(#logo-blue-grad)"
+              stroke="url(#logo-accent-grad)"
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="opacity-70 group-hover:opacity-100 transition-opacity"
+              className="opacity-75 group-hover:opacity-100 transition-opacity"
             />
 
             {/* Right Bracket / Chevron for Tech Context */}
             <path
               d="M 81 32 L 91 50 L 81 68"
-              stroke="url(#logo-blue-grad)"
+              stroke="url(#logo-accent-grad)"
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="opacity-70 group-hover:opacity-100 transition-opacity"
+              className="opacity-75 group-hover:opacity-100 transition-opacity"
             />
 
             {/* LETTER 'A' - Crisp, clean, non-intersecting */}
@@ -91,7 +91,7 @@ export default function Logo({ size = "md", showText = true, className = "", sub
             {/* 'A' Crossbar */}
             <path
               d="M 31 54 L 47 54"
-              stroke="url(#logo-cyan-grad)"
+              stroke="url(#logo-secondary-grad)"
               strokeWidth="5"
               strokeLinecap="round"
             />
@@ -99,14 +99,14 @@ export default function Logo({ size = "md", showText = true, className = "", sub
             {/* LETTER 'S' - Distinct curves, separated from 'A' */}
             <path
               d="M 74 36 C 74 26 58 26 58 37 C 58 47 74 48 74 60 C 74 71 57 71 55 64"
-              stroke="url(#logo-cyan-grad)"
+              stroke="url(#logo-accent-grad)"
               strokeWidth="6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
 
-            {/* Accent Tech Core Dot */}
-            <circle cx="76" cy="68" r="2.5" fill="#00e5ff" />
+            {/* Secondary Accent Tech Core Dot */}
+            <circle cx="76" cy="68" r="2.5" fill="var(--secondary-bright)" />
           </svg>
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function Logo({ size = "md", showText = true, className = "", sub
             isDark ? "text-white group-hover:text-accent" : "text-slate-900 group-hover:text-accent"
           } ${textSizes[size]}`}>
             <span>ABDUL SAMAD</span>
-            <span className="text-accent ml-0.5">.</span>
+            <span className="text-secondary ml-0.5">.</span>
           </div>
           {subtitle && (
             <span className={`text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-medium mt-0.5 ${

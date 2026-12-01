@@ -101,9 +101,9 @@ export default function Navbar() {
             aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
           >
             {isDark ? (
-              <Sun size={16} className="text-amber-400 hover:rotate-45 transition-transform" />
+              <Sun size={16} className="text-amber-300 hover:rotate-45 transition-transform" />
             ) : (
-              <Moon size={16} className="text-indigo-600 hover:-rotate-12 transition-transform" />
+              <Moon size={16} className="text-accent hover:-rotate-12 transition-transform" />
             )}
           </motion.button>
 
@@ -251,14 +251,14 @@ export default function Navbar() {
               >
                 <div className="flex items-center gap-2.5">
                   {isDark ? (
-                    <Sun size={16} className="text-amber-400" />
+                    <Sun size={16} className="text-amber-300" />
                   ) : (
-                    <Moon size={16} className="text-indigo-600" />
+                    <Moon size={16} className="text-accent" />
                   )}
                   <span>{isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
                 </div>
                 <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-md ${
-                  isDark ? "bg-accent/20 text-accent" : "bg-accent text-white"
+                  isDark ? "bg-accent/20 text-accent" : "bg-accent-solid text-white"
                 }`}>
                   {isDark ? "Dark Active" : "Light Active"}
                 </span>

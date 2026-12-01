@@ -37,20 +37,20 @@ export default function Scroll3DLine() {
           className="w-full h-full relative [transform-style:preserve-3d] will-change-transform"
         >
           {/* Subtle Outer Ring */}
-          <div className="absolute inset-0 rounded-full border border-dashed border-accent/40 shadow-[0_0_15px_rgba(61,90,254,0.2)]" />
+          <div className="absolute inset-0 rounded-full border border-dashed border-accent/40 shadow-accent-sm" />
 
-          {/* Subtle Middle Ring with Green/Emerald Tint */}
-          <div className="absolute inset-3 sm:inset-4 rounded-full border border-emerald-400/30 [transform:rotateX(55deg)]" />
+          {/* Subtle Middle Ring with Core Solid Accent Tint */}
+          <div className="absolute inset-3 sm:inset-4 rounded-full border border-accent-solid/50 [transform:rotateX(55deg)]" />
 
-          {/* Subtle Inner Ring with Indigo Accent */}
-          <div className="absolute inset-6 sm:inset-8 rounded-full border border-indigo-400/40 [transform:rotateY(55deg)]" />
+          {/* Subtle Inner Ring with Secondary Accent */}
+          <div className="absolute inset-6 sm:inset-8 rounded-full border border-secondary/45 [transform:rotateY(55deg)]" />
 
           {/* Soft Center Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-accent/40 blur-[2px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-secondary/45 blur-[2px]" />
         </motion.div>
       </div>
 
-      {/* Gentle Connecting Curved Line with Blue & Subtle Emerald/Green Tone */}
+      {/* Gentle Connecting Curved Line Synced to Master Palette */}
       <svg
         className="w-full h-full absolute inset-0 opacity-30 sm:opacity-40"
         viewBox="0 0 1440 4800"
@@ -60,11 +60,11 @@ export default function Scroll3DLine() {
       >
         <defs>
           <linearGradient id="scrollCurveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#3d5afe" stopOpacity="0.75" />
-            <stop offset="30%" stopColor="#6366f1" stopOpacity="0.8" />
-            <stop offset="60%" stopColor="#10b981" stopOpacity="0.65" />
-            <stop offset="85%" stopColor="#38bdf8" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#3d5afe" stopOpacity="0.8" />
+            <stop offset="0%" stopColor="var(--palette-dark)" stopOpacity="0.8" />
+            <stop offset="30%" stopColor="var(--palette-mid)" stopOpacity="0.85" />
+            <stop offset="58%" stopColor="var(--palette-bright)" stopOpacity="0.85" />
+            <stop offset="82%" stopColor="var(--secondary-bright)" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="var(--palette-bright)" stopOpacity="0.85" />
           </linearGradient>
         </defs>
 
@@ -75,7 +75,8 @@ export default function Scroll3DLine() {
              C 140 1500, 200 2100, 720 2400 
              C 1250 2700, 1200 3300, 720 3600 
              C 200 3900, 280 4400, 720 4800"
-          stroke="rgba(61, 90, 254, 0.08)"
+          stroke="var(--palette-bright)"
+          strokeOpacity="0.12"
           strokeWidth="2"
           strokeDasharray="4 6"
           fill="none"
@@ -110,7 +111,8 @@ export default function Scroll3DLine() {
               cx={node.cx}
               cy={node.cy}
               r="10"
-              stroke="rgba(99, 102, 241, 0.2)"
+              stroke="var(--palette-bright)"
+              strokeOpacity="0.25"
               strokeWidth="1"
               strokeDasharray="3 3"
               fill="none"
@@ -119,8 +121,8 @@ export default function Scroll3DLine() {
               cx={node.cx}
               cy={node.cy}
               r="3"
-              fill="#3d5afe"
-              opacity="0.8"
+              fill="var(--secondary-bright)"
+              opacity="0.9"
             />
           </g>
         ))}

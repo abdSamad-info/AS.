@@ -85,10 +85,10 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   exit={{ opacity: 0, scale: 0.96, y: 15 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-4xl my-auto bg-[#0b0c13] border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl z-10 flex flex-col max-h-[88vh] sm:max-h-[90vh] overflow-hidden"
+                  className="relative w-full max-w-4xl my-auto bg-surface border border-glass-border rounded-2xl sm:rounded-3xl shadow-2xl z-10 flex flex-col max-h-[88vh] sm:max-h-[90vh] overflow-hidden"
                 >
                   {/* Modal Header */}
-                  <div className="sticky top-0 z-20 flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/10 bg-[#0b0c13]/95 backdrop-blur-md shrink-0 gap-4">
+                  <div className="sticky top-0 z-20 flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/10 bg-surface/95 backdrop-blur-md shrink-0 gap-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent shrink-0">
                         <FileText size={20} />
@@ -105,7 +105,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     <div className="flex items-center gap-2.5 sm:gap-3">
                       <button
                         onClick={handleDownload}
-                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-white text-xs sm:text-sm font-bold hover:bg-accent/90 transition-all shadow-[0_0_20px_rgba(61,90,254,0.4)] active:scale-95"
+                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-accent-solid text-white text-xs sm:text-sm font-bold hover:bg-accent-solid-hover transition-all shadow-accent active:scale-95"
                         title="Download Resume PDF"
                       >
                         <Download size={15} />
@@ -125,7 +125,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
                   {/* Modal Body - Enhanced Professional Resume */}
                   <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-7">
-                    <div className="bg-[#0f101a] border border-white/10 rounded-2xl p-5 sm:p-9 text-slate-300 font-sans space-y-8 shadow-inner">
+                    <div id="printable-resume" className="bg-bg/70 border border-glass-border rounded-2xl p-5 sm:p-9 text-slate-300 font-sans space-y-8 shadow-inner">
                       
                       {/* CV Top Header */}
                       <div className="border-b border-white/10 pb-6">

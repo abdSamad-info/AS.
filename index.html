@@ -28,12 +28,15 @@
         try {
           var saved = localStorage.getItem('theme');
           var isLight = saved === 'light' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
           if (isLight) {
             document.documentElement.classList.add('light');
             document.documentElement.classList.remove('dark');
+            if (metaTheme) metaTheme.setAttribute('content', '#f8fafc');
           } else {
             document.documentElement.classList.add('dark');
             document.documentElement.classList.remove('light');
+            if (metaTheme) metaTheme.setAttribute('content', '#06070b');
           }
         } catch (e) {}
       })();
@@ -195,7 +198,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#06070b] text-[#f1f5f9] antialiased selection:bg-[#3d5afe]/30 selection:text-white">
+  <body class="bg-bg text-[#f1f5f9] antialiased selection:bg-accent/30 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

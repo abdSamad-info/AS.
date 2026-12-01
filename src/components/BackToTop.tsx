@@ -37,7 +37,7 @@ export default function BackToTop({ isModalOpen = false }: BackToTopProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           onClick={scrollToTop}
-          className="fixed bottom-10 right-10 z-[80] w-14 h-14 glass rounded-2xl flex items-center justify-center text-white border-accent shadow-[0_0_30px_rgba(61,90,254,0.3)] hover:bg-accent transition-all group"
+          className="fixed bottom-10 right-10 z-[80] w-14 h-14 glass rounded-2xl flex items-center justify-center text-white border-accent shadow-accent-lg hover:bg-accent-solid hover:border-accent-solid transition-all group"
           aria-label="Back to top"
         >
           <ChevronUp className="group-hover:-translate-y-1 transition-transform" />

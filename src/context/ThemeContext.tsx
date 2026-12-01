@@ -27,12 +27,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (theme === "light") {
       root.classList.add("light");
       root.classList.remove("dark");
+      metaTheme?.setAttribute("content", "#f8fafc");
     } else {
       root.classList.add("dark");
       root.classList.remove("light");
+      metaTheme?.setAttribute("content", "#06070b");
     }
     localStorage.setItem("theme", theme);
   }, [theme]);

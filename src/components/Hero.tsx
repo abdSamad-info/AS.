@@ -9,8 +9,8 @@ export default function Hero({ onOpenResume }: HeroProps) {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center pt-32 pb-20 overflow-hidden">
       {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[160px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-indigo-600/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/[0.05] rounded-full blur-[160px] -z-10 pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-secondary/[0.06] rounded-full blur-[140px] -z-10 pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-6 w-full text-center">
         <motion.div
@@ -20,8 +20,8 @@ export default function Hero({ onOpenResume }: HeroProps) {
           className="mx-auto"
         >
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-accent text-xs font-mono font-medium mb-8">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/[0.08] border border-secondary/25 text-secondary text-xs font-mono font-medium mb-8">
+            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
             <span>SOFTWARE ENGINEER · FULL STACK</span>
           </div>
 
@@ -41,7 +41,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
           <div className="flex flex-wrap items-center justify-center gap-4 max-w-xl mx-auto">
             <a
               href="#projects"
-              className="px-8 py-3.5 bg-accent text-white text-xs font-bold tracking-widest uppercase hover:bg-accent/90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_0_25px_rgba(61,90,254,0.35)] rounded-full text-center"
+              className="px-8 py-3.5 bg-accent-solid text-white text-xs font-bold tracking-widest uppercase hover:bg-accent-solid-hover hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-accent-lg rounded-full text-center"
             >
               View Featured Work
             </a>
@@ -49,9 +49,9 @@ export default function Hero({ onOpenResume }: HeroProps) {
             {onOpenResume && (
               <button
                 onClick={onOpenResume}
-                className="px-8 py-3.5 bg-white/5 border border-white/15 text-white hover:bg-white/10 hover:border-accent text-xs font-bold tracking-widest uppercase hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 rounded-full flex items-center justify-center gap-2"
+                className="px-8 py-3.5 bg-white/5 border border-white/15 text-white hover:bg-white/10 hover:border-secondary/60 text-xs font-bold tracking-widest uppercase hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 rounded-full flex items-center justify-center gap-2"
               >
-                <FileText size={14} className="text-accent" />
+                <FileText size={14} className="text-secondary" />
                 <span>View & Download CV</span>
               </button>
             )}

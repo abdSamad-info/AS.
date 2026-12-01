@@ -353,9 +353,9 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-[#06070b] text-white flex flex-col overflow-y-auto">
+    <div className="fixed inset-0 z-[9999] bg-bg text-white flex flex-col overflow-y-auto">
       {/* Top Header */}
-      <header className="border-b border-white/10 bg-[#0c0e17] px-6 py-4 flex items-center justify-between sticky top-0 z-20 shadow-lg">
+      <header className="border-b border-glass-border bg-surface px-6 py-4 flex items-center justify-between sticky top-0 z-20 shadow-lg">
         <div className="flex items-center gap-3">
           <button
             onClick={onClose}
@@ -406,7 +406,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="w-full max-w-md bg-[#0c0e17] border border-white/10 p-8 rounded-3xl shadow-2xl"
+              className="w-full max-w-md bg-surface border border-glass-border p-8 rounded-3xl shadow-2xl"
             >
               <div className="w-12 h-12 rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent mx-auto mb-6">
                 <Lock size={22} />
@@ -451,7 +451,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full py-3 bg-accent hover:bg-accent/90 text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-[0_0_20px_rgba(61,90,254,0.3)] disabled:opacity-50"
+                  className="w-full py-3 bg-accent-solid hover:bg-accent-solid-hover text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-accent disabled:opacity-50"
                 >
                   {authLoading ? "Verifying..." : "Enter Dashboard"}
                 </button>
@@ -469,7 +469,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                   onClick={() => setActiveTab("inquiries")}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                     activeTab === "inquiries"
-                      ? "bg-accent text-white shadow-lg"
+                      ? "bg-accent-solid text-white shadow-lg"
                       : "text-slate-400 hover:text-white hover:bg-white/5"
                   }`}
                 >
@@ -487,7 +487,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                   onClick={() => setActiveTab("profile")}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                     activeTab === "profile"
-                      ? "bg-accent text-white shadow-lg"
+                      ? "bg-accent-solid text-white shadow-lg"
                       : "text-slate-400 hover:text-white hover:bg-white/5"
                   }`}
                 >
@@ -500,7 +500,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                   onClick={() => setActiveTab("system")}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                     activeTab === "system"
-                      ? "bg-accent text-white shadow-lg"
+                      ? "bg-accent-solid text-white shadow-lg"
                       : "text-slate-400 hover:text-white hover:bg-white/5"
                   }`}
                 >
@@ -520,7 +520,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
             {activeTab === "inquiries" && (
               <div className="space-y-4">
                 {/* Search & Filter Bar */}
-                <div className="bg-[#0c0e17] border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="bg-surface border border-glass-border rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                   {/* Search */}
                   <div className="relative w-full sm:w-80">
                     <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -547,7 +547,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                       onClick={() => setStatusFilter("all")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
                         statusFilter === "all"
-                          ? "bg-accent text-white"
+                          ? "bg-accent-solid text-white"
                           : "bg-white/5 text-slate-400 hover:text-white"
                       }`}
                     >
@@ -578,12 +578,12 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
 
                 {/* Inquiries List */}
                 {loadingMessages ? (
-                  <div className="text-center py-20 bg-[#0c0e17] border border-white/10 rounded-3xl">
+                  <div className="text-center py-20 bg-surface border border-glass-border rounded-3xl">
                     <RefreshCw size={24} className="animate-spin mx-auto mb-3 text-accent" />
                     <p className="text-xs text-slate-400">Loading submitted inquiries from database...</p>
                   </div>
                 ) : filteredMessages.length === 0 ? (
-                  <div className="text-center py-16 bg-[#0c0e17] border border-white/10 rounded-3xl p-8">
+                  <div className="text-center py-16 bg-surface border border-glass-border rounded-3xl p-8">
                     <Mail size={36} className="mx-auto mb-4 text-slate-500" />
                     <h3 className="text-base font-semibold text-white mb-1">
                       {searchQuery || statusFilter !== "all" ? "No Matching Inquiries Found" : "No Inquiries Yet"}
@@ -602,7 +602,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                         <div
                           key={item.id}
                           onClick={() => setSelectedMessage(item)}
-                          className="p-5 bg-[#0c0e17] border border-white/10 hover:border-accent/40 rounded-2xl transition-all cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="p-5 bg-surface border border-glass-border hover:border-accent/40 rounded-2xl transition-all cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
                           {/* Left Details */}
                           <div className="min-w-0 flex-1">
@@ -655,7 +655,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                                 e.stopPropagation();
                                 setSelectedMessage(item);
                               }}
-                              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-accent hover:text-white border border-white/10 text-xs font-semibold text-slate-300 transition-all flex items-center gap-1"
+                              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-accent-solid hover:text-white border border-white/10 text-xs font-semibold text-slate-300 transition-all flex items-center gap-1"
                             >
                               <span>View Details</span>
                               <ChevronRight size={14} />
@@ -684,7 +684,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
             {/* TAB 2: Profile & Experience Editor */}
             {activeTab === "profile" && (
               <div className="space-y-6">
-                <div className="bg-[#0c0e17] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div className="bg-surface border border-glass-border rounded-3xl p-6 sm:p-8 shadow-xl">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-6">
                     <div>
                       <div className="flex items-center gap-2 text-accent text-xs font-mono uppercase tracking-wider mb-1">
@@ -975,7 +975,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                       <button
                         type="submit"
                         disabled={savingProfile}
-                        className="px-6 py-2.5 bg-accent hover:bg-accent/90 text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-[0_0_20px_rgba(61,90,254,0.3)] disabled:opacity-50 flex items-center gap-2"
+                        className="px-6 py-2.5 bg-accent-solid hover:bg-accent-solid-hover text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-accent disabled:opacity-50 flex items-center gap-2"
                       >
                         {savingProfile ? (
                           <>
@@ -1001,7 +1001,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                 {/* System Status Overview Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {/* Resend Card */}
-                  <div className="bg-[#0c0e17] border border-white/10 rounded-2xl p-4 flex items-start gap-3">
+                  <div className="bg-surface border border-glass-border rounded-2xl p-4 flex items-start gap-3">
                     <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
                       <Mail size={18} />
                     </div>
@@ -1020,7 +1020,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                   </div>
 
                   {/* Database Card */}
-                  <div className="bg-[#0c0e17] border border-white/10 rounded-2xl p-4 flex items-start gap-3">
+                  <div className="bg-surface border border-glass-border rounded-2xl p-4 flex items-start gap-3">
                     <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
                       <Database size={18} />
                     </div>
@@ -1039,7 +1039,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                   </div>
 
                   {/* Rate Limiter Card */}
-                  <div className="bg-[#0c0e17] border border-white/10 rounded-2xl p-4 flex items-start gap-3">
+                  <div className="bg-surface border border-glass-border rounded-2xl p-4 flex items-start gap-3">
                     <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400">
                       <ShieldCheck size={18} />
                     </div>
@@ -1058,7 +1058,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                   </div>
 
                   {/* Inquiries Count Card */}
-                  <div className="bg-[#0c0e17] border border-white/10 rounded-2xl p-4 flex items-start gap-3">
+                  <div className="bg-surface border border-glass-border rounded-2xl p-4 flex items-start gap-3">
                     <div className="p-2.5 rounded-xl bg-accent/10 border border-accent/20 text-accent">
                       <Server size={18} />
                     </div>
@@ -1077,7 +1077,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                 </div>
 
                 {/* Detailed Diagnostics Box */}
-                <div className="bg-[#0c0e17] border border-white/10 rounded-2xl p-6 space-y-4">
+                <div className="bg-surface border border-glass-border rounded-2xl p-6 space-y-4">
                   <h4 className="text-xs font-bold uppercase tracking-wider font-mono text-accent">
                     Security & Health Configuration
                   </h4>
@@ -1110,10 +1110,10 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="bg-[#0e101a] border border-white/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col"
+              className="bg-surface border border-glass-border rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col"
             >
               {/* Modal Header */}
-              <div className="p-6 border-b border-white/10 flex items-center justify-between sticky top-0 bg-[#0e101a]/95 backdrop-blur-md z-10">
+              <div className="p-6 border-b border-white/10 flex items-center justify-between sticky top-0 bg-surface/95 backdrop-blur-md z-10">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-accent/15 text-accent border border-accent/30">
                     <Mail size={18} />
@@ -1273,7 +1273,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
               </div>
 
               {/* Modal Footer */}
-              <div className="p-4 border-t border-white/10 bg-[#0c0e17] flex items-center justify-between gap-3">
+              <div className="p-4 border-t border-white/10 bg-surface flex items-center justify-between gap-3">
                 <button
                   onClick={() => handleDeleteMessage(selectedMessage.id)}
                   className="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold transition-colors flex items-center gap-1.5"
@@ -1285,7 +1285,7 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                 <div className="flex items-center gap-2">
                   <a
                     href={`mailto:${selectedMessage.email}?subject=Re:%20Portfolio%20Inquiry%20from%20Abdul%20Samad`}
-                    className="px-4 py-2 bg-accent hover:bg-accent/90 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(61,90,254,0.3)]"
+                    className="px-4 py-2 bg-accent-solid hover:bg-accent-solid-hover text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-accent"
                   >
                     <ExternalLink size={13} />
                     <span>Open in Email App</span>

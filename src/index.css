@@ -1,17 +1,57 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   MASTER GLOBAL THEME PALETTE — SINGLE SOURCE OF TRUTH
+   Change ONLY these variables to retheme the entire portfolio (Dark + Light,
+   buttons, badges, glows, borders, shadows, scrollbars, logo SVG & 3D trail).
+   Primary:   Electric Blue
+   Secondary: Champagne Gold
+   ========================================================================== */
+:root {
+  /* Primary Accent — Electric Blue */
+  --palette-deep: #091747;    /* Deepest shade (ambient depth & dark stops) */
+  --palette-dark: #0B38D6;    /* Rich dark accent (hover states & SVG depth) */
+  --palette-mid: #0057FF;     /* Primary solid accent (buttons, active tabs, light-mode text) */
+  --palette-bright: #2E8BFF;  /* Luminous highlight (dark-mode accents, icons, glows) */
+
+  /* Secondary Accent — Champagne Gold */
+  --secondary-deep: #2E1A05;   /* Deep bronze shadow */
+  --secondary-dark: #5C3311;   /* Rich warm bronze */
+  --secondary-mid: #A66B2E;    /* Solid champagne gold (light-mode & warm depth) */
+  --secondary-bright: #D1A450; /* Luminous champagne gold (badges, honors, highlights) */
+}
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
+
+  /* Neutral Dark Canvas + Global Dynamic Primary & Secondary Tokens */
   --color-bg: #050505;
-  --color-accent: #3d5afe;
-  --color-accent-glow: rgba(61, 90, 254, 0.15);
+  --color-surface: #0b0c13;
+  --color-surface-elevated: #12141f;
+
+  /* Primary Tokens (Electric Blue) */
+  --color-accent: var(--palette-bright);
+  --color-accent-solid: var(--palette-mid);
+  --color-accent-solid-hover: color-mix(in srgb, var(--palette-mid) 62%, var(--palette-bright));
+  --color-accent-deep: var(--palette-deep);
+  --color-accent-dark: var(--palette-dark);
+  --color-accent-mid: var(--palette-mid);
+  --color-accent-glow: color-mix(in srgb, var(--palette-bright) 18%, transparent);
+
+  /* Secondary Tokens (Champagne Gold) */
+  --color-secondary: var(--secondary-bright);
+  --color-secondary-solid: var(--secondary-mid);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-secondary-deep: var(--secondary-deep);
+  --color-secondary-glow: color-mix(in srgb, var(--secondary-bright) 18%, transparent);
+
   --color-glass: rgba(255, 255, 255, 0.03);
   --color-glass-border: rgba(255, 255, 255, 0.08);
   --color-text-dim: #888888;
-  
+
   --animate-spin-slow: spin 15s linear infinite;
 }
 
@@ -29,9 +69,30 @@
   .glass {
     @apply bg-glass backdrop-blur-md border border-glass-border;
   }
-  
+
   .text-glow {
-    text-shadow: 0 0 20px rgba(61, 90, 254, 0.5);
+    text-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+
+  /* Dynamic Global Accent Shadows (auto-sync with --palette-* & --secondary-*) */
+  .shadow-accent-sm {
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+
+  .shadow-accent {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 32%, transparent);
+  }
+
+  .shadow-accent-lg {
+    box-shadow: 0 0 28px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+
+  .shadow-accent-card {
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  .shadow-secondary-sm {
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-secondary) 45%, transparent);
   }
 
   .meta-label {
@@ -98,19 +159,29 @@ html.light :focus-visible {
 }
 
 /* ==========================================================================
-   HIGH-CONTRAST LIGHT THEME ADAPTATION
+   CLEAN NEUTRAL LIGHT THEME (Inherits Primary & Secondary Global Variables)
    ========================================================================== */
 html.light {
   --color-bg: #f8fafc;
-  --color-accent: #2563eb;
-  --color-accent-glow: rgba(37, 99, 235, 0.15);
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f1f5f9;
+
+  --color-accent: var(--palette-mid);
+  --color-accent-solid: var(--palette-mid);
+  --color-accent-solid-hover: var(--palette-dark);
+  --color-accent-glow: color-mix(in srgb, var(--palette-mid) 15%, transparent);
+
+  --color-secondary: color-mix(in srgb, var(--secondary-mid) 82%, var(--secondary-dark));
+  --color-secondary-solid: var(--secondary-mid);
+  --color-secondary-glow: color-mix(in srgb, var(--secondary-mid) 14%, transparent);
+
   --color-glass: rgba(255, 255, 255, 0.94);
-  --color-glass-border: rgba(15, 23, 42, 0.12);
+  --color-glass-border: rgba(15, 23, 42, 0.1);
   --color-text-dim: #475569;
 }
 
 html.light body {
-  background-color: #f8fafc !important;
+  background-color: var(--color-bg) !important;
   color: #0f172a !important;
 }
 
@@ -126,6 +197,7 @@ html.light .text-white {
   color: #0f172a !important;
 }
 
+html.light .text-slate-200,
 html.light .text-slate-300,
 html.light .text-slate-400 {
   color: #334155 !important;
@@ -140,27 +212,28 @@ html.light .text-text-dim {
 }
 
 /* Surfaces & Containers */
-html.light .bg-\[\#050505\],
-html.light .bg-\[\#06070b\],
-html.light .bg-\[\#06070c\],
-html.light .bg-\[\#07070a\],
-html.light .bg-\[\#07070a\]\/40,
-html.light .bg-\[\#08090e\],
-html.light .bg-\[\#0a0b12\],
-html.light .bg-\[\#0b0c13\],
-html.light .bg-\[\#0c0d14\],
-html.light .bg-\[\#0f101a\] {
+html.light .bg-surface {
   background-color: #ffffff !important;
 }
 
-html.light .bg-\[\#050505\]\/90,
-html.light .bg-\[\#06070b\]\/60,
-html.light .bg-\[\#0a0b12\]\/90,
-html.light .bg-\[\#0b0c13\]\/95 {
+html.light .bg-surface\/95,
+html.light .bg-surface\/90 {
   background-color: rgba(255, 255, 255, 0.95) !important;
 }
 
+html.light .bg-surface-elevated {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-bg\/60,
+html.light .bg-bg\/70,
+html.light .bg-bg\/85,
+html.light .bg-bg\/95 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+}
+
 html.light .bg-white\/\[0\.02\],
+html.light .bg-white\/\[0\.025\],
 html.light .bg-white\/\[0\.03\],
 html.light .bg-white\/5 {
   background-color: #f1f5f9 !important;
@@ -178,7 +251,8 @@ html.light .bg-white\/\[0\.04\] {
 html.light .border-white\/5,
 html.light .border-white\/10,
 html.light .border-white\/15,
-html.light .border-white\/20 {
+html.light .border-white\/20,
+html.light .border-glass-border {
   border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
@@ -197,18 +271,31 @@ html.light textarea::placeholder {
 
 html.light input:focus,
 html.light textarea:focus {
-  border-color: #2563eb !important;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+  border-color: var(--color-accent-solid) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-solid) 18%, transparent) !important;
 }
 
 /* Retain high-contrast white text on solid accent buttons */
+html.light .bg-accent-solid,
+html.light button.bg-accent-solid,
+html.light a.bg-accent-solid,
 html.light .bg-accent,
 html.light button.bg-accent,
 html.light a.bg-accent {
-  background-color: #2563eb !important;
+  background-color: var(--color-accent-solid) !important;
   color: #ffffff !important;
 }
 
+html.light .bg-accent-solid:hover,
+html.light button.bg-accent-solid:hover,
+html.light a.bg-accent-solid:hover {
+  background-color: var(--color-accent-solid-hover) !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-accent-solid span,
+html.light button.bg-accent-solid span,
+html.light a.bg-accent-solid span,
 html.light .bg-accent span,
 html.light button.bg-accent span,
 html.light a.bg-accent span {
@@ -216,10 +303,10 @@ html.light a.bg-accent span {
 }
 
 html.light .text-glow {
-  text-shadow: 0 0 20px rgba(37, 99, 235, 0.25);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar (auto-syncs with global palette) */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -229,7 +316,21 @@ html.light .text-glow {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-indigo-500/20 rounded-full hover:bg-indigo-500/40 transition-colors;
+  background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  border-radius: 9999px;
+  transition: background-color 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 46%, transparent);
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.18);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--color-accent-solid) 48%, transparent);
 }
 
 /* Optimized Print Styling */

@@ -103,8 +103,8 @@ export default function About({ onOpenResume }: AboutProps) {
   return (
     <section id="about" className="py-24 relative overflow-hidden">
       {/* Subtle Background Glows */}
-      <div className="absolute top-1/3 left-0 w-80 h-80 bg-accent/5 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-0 w-80 h-80 bg-indigo-600/5 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 left-0 w-80 h-80 bg-accent/[0.04] rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 right-0 w-80 h-80 bg-accent-solid/[0.07] rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -131,20 +131,20 @@ export default function About({ onOpenResume }: AboutProps) {
                 />
                 
                 {/* Overlay Badge */}
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 p-3.5 sm:p-4 rounded-2xl bg-[#0a0b12]/90 backdrop-blur-xl border border-white/10 shadow-xl">
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 p-3.5 sm:p-4 rounded-2xl bg-surface/90 backdrop-blur-xl border border-glass-border shadow-xl">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-white font-bold text-sm tracking-tight">Abdul Samad</p>
                       <p className="text-[11px] text-accent font-mono font-medium">{profile.currentRole || "Software Engineer"}</p>
                     </div>
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse shadow-accent-sm" />
                   </div>
                 </div>
               </div>
 
               {/* Background Accent Decors */}
-              <div className="hidden sm:block absolute -bottom-6 -right-6 w-36 h-36 bg-accent/20 rounded-full blur-3xl -z-10" />
-              <div className="hidden sm:block absolute -top-6 -left-6 w-36 h-36 bg-indigo-600/20 rounded-full blur-3xl -z-10" />
+              <div className="hidden sm:block absolute -bottom-6 -right-6 w-36 h-36 bg-accent-solid/25 rounded-full blur-3xl -z-10" />
+              <div className="hidden sm:block absolute -top-6 -left-6 w-36 h-36 bg-secondary/15 rounded-full blur-3xl -z-10" />
             </div>
 
             {/* Quick Metrics */}
@@ -154,7 +154,7 @@ export default function About({ onOpenResume }: AboutProps) {
                 <span className="text-[10px] uppercase font-mono tracking-wider text-text-dim">Years Exp</span>
               </div>
               <div className="glass p-4 rounded-2xl border-white/5 text-center">
-                <span className="text-2xl font-black text-accent block">3+</span>
+                <span className="text-2xl font-black text-secondary block">3+</span>
                 <span className="text-[10px] uppercase font-mono tracking-wider text-text-dim">Shopify Stores</span>
               </div>
               <div className="glass p-4 rounded-2xl border-white/5 text-center">
@@ -187,7 +187,7 @@ export default function About({ onOpenResume }: AboutProps) {
                 At <span className="text-white font-medium">Glacier Agency (Toronto, Remote)</span>, I build and maintain Shopify embedded apps using App Bridge and the GraphQL Admin API, custom pricing engines, secure Google Cloud Storage file pipelines, and webhook handlers. I work with PostgreSQL, MongoDB, and Firestore, and I secure apps with OAuth 2.0, JWT, and HttpOnly cookies.
               </p>
               <p className="text-slate-200">
-                Before writing code, I think about data models, failure cases, and how a system behaves under load. I like clean architecture, readable code, and solutions that other developers can maintain. Outside client work, I build my own products such as Forge, a desktop workspace app, and <strong className="text-accent font-semibold">I'm open to new software engineering roles</strong>.
+                Before writing code, I think about data models, failure cases, and how a system behaves under load. I like clean architecture, readable code, and solutions that other developers can maintain. Outside client work, I build my own products such as Forge, a desktop workspace app, and <strong className="text-secondary font-semibold">I'm open to new software engineering roles</strong>.
               </p>
             </div>
 
@@ -206,7 +206,7 @@ export default function About({ onOpenResume }: AboutProps) {
               </div>
 
               <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0 mt-0.5">
+                <div className="w-10 h-10 rounded-xl bg-secondary/10 border border-secondary/25 flex items-center justify-center text-secondary shrink-0 mt-0.5">
                   <Database size={18} />
                 </div>
                 <div>

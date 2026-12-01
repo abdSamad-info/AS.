@@ -58,7 +58,7 @@ const skillCategories: SkillCategory[] = [
     id: "databases",
     title: "Databases & Optimization",
     icon: Database,
-    accentColor: "text-indigo-400 border-indigo-500/20 bg-indigo-500/10",
+    accentColor: "text-teal-300 border-teal-400/20 bg-teal-400/10",
     skills: [
       "PostgreSQL", 
       "MongoDB", 
@@ -155,7 +155,7 @@ export default function Skills() {
                 onClick={() => setSelectedFilter(tab.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                   isActive
-                    ? "bg-accent text-white shadow-[0_0_15px_rgba(61,90,254,0.35)]"
+                    ? "bg-accent-solid text-white shadow-accent"
                     : "bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/10 border border-white/5"
                 }`}
               >

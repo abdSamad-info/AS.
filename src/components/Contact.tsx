@@ -62,9 +62,9 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-[#06070b]/60">
+    <section id="contact" className="py-24 relative overflow-hidden bg-bg/60">
       {/* Background Glow */}
-      <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-[160px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-accent/8 rounded-full blur-[160px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
@@ -92,7 +92,7 @@ export default function Contact() {
                 href="mailto:samadpakhtoon09@gmail.com"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-accent/30 hover:bg-white/[0.04] transition-all group"
               >
-                <div className="w-12 h-12 bg-accent/10 border border-accent/20 rounded-xl flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all shrink-0">
+                <div className="w-12 h-12 bg-accent/10 border border-accent/20 rounded-xl flex items-center justify-center text-accent group-hover:bg-accent-solid group-hover:text-white transition-all shrink-0">
                   <Mail size={20} />
                 </div>
                 <div>
@@ -105,7 +105,7 @@ export default function Contact() {
                 href="tel:03305786110"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-accent/30 hover:bg-white/[0.04] transition-all group"
               >
-                <div className="w-12 h-12 bg-accent/10 border border-accent/20 rounded-xl flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all shrink-0">
+                <div className="w-12 h-12 bg-accent/10 border border-accent/20 rounded-xl flex items-center justify-center text-accent group-hover:bg-accent-solid group-hover:text-white transition-all shrink-0">
                   <Phone size={20} />
                 </div>
                 <div>
@@ -240,7 +240,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 py-4 bg-accent text-white text-xs font-bold tracking-widest uppercase hover:bg-accent/90 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 shadow-[0_0_20px_rgba(61,90,254,0.3)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 rounded-xl"
+                  className="flex-1 py-4 bg-accent-solid text-white text-xs font-bold tracking-widest uppercase hover:bg-accent-solid-hover hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 shadow-accent disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 rounded-xl"
                 >
                   {loading ? (
                     <>

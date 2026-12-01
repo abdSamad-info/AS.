@@ -529,7 +529,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                   }}
                   className={`relative text-xs font-semibold px-4 py-2 rounded-full transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent ${
                     activeFilter === cat
-                      ? "bg-accent text-white shadow-[0_0_15px_rgba(61,90,254,0.4)]"
+                      ? "bg-accent-solid text-white shadow-accent"
                       : "bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 border border-white/5"
                   }`}
                 >
@@ -562,7 +562,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                 setSearchQuery("");
                 setActiveFilter("All");
               }}
-              className="px-4 py-2 rounded-xl bg-accent hover:bg-accent/90 text-white text-xs font-semibold flex items-center gap-2 transition-colors"
+              className="px-4 py-2 rounded-xl bg-accent-solid hover:bg-accent-solid-hover text-white text-xs font-semibold flex items-center gap-2 transition-colors"
             >
               <X size={14} />
               <span>Reset Search & Filters</span>
@@ -590,7 +590,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                         setSelectedProject(project);
                       }
                     }}
-                    className="group glass p-6 sm:p-7 rounded-3xl border-white/10 hover:border-accent/40 hover:bg-white/[0.04] focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden shadow-lg hover:shadow-[0_10px_30px_rgba(61,90,254,0.15)]"
+                    className="group glass p-6 sm:p-7 rounded-3xl border-glass-border hover:border-accent/45 hover:bg-white/[0.04] focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden shadow-lg hover:shadow-accent-card"
                   >
                     {/* Top Badge & Category */}
                     <div>
@@ -600,7 +600,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                           0{index + 1} // {project.category}
                         </span>
                         {project.badge && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-accent/15 border border-accent/30 text-[10px] font-mono font-medium text-accent">
+                          <span className="px-2.5 py-0.5 rounded-full bg-secondary/12 border border-secondary/30 text-[10px] font-mono font-medium text-secondary">
                             {project.badge}
                           </span>
                         )}
@@ -666,7 +666,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                               }
                             }}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d14]/30 via-transparent to-transparent pointer-events-none" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c13]/30 via-transparent to-transparent pointer-events-none" />
                         </div>
                       )}
 
@@ -799,11 +799,11 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                   exit={{ opacity: 0, scale: 0.95, y: 15 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-3xl my-auto bg-[#0c0d14] border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl z-10 flex flex-col max-h-[82vh] sm:max-h-[85vh] overflow-hidden focus:outline-none"
+                  className="relative w-full max-w-3xl my-auto bg-surface border border-glass-border rounded-2xl sm:rounded-3xl shadow-2xl z-10 flex flex-col max-h-[82vh] sm:max-h-[85vh] overflow-hidden focus:outline-none"
                   tabIndex={-1}
                 >
                   {/* Sticky Top Header with Close Button */}
-                  <div className="sticky top-0 z-20 flex items-center justify-between px-5 sm:px-7 py-3.5 sm:py-4 border-b border-white/10 bg-[#0c0d14] shrink-0">
+                  <div className="sticky top-0 z-20 flex items-center justify-between px-5 sm:px-7 py-3.5 sm:py-4 border-b border-white/10 bg-surface shrink-0">
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-xl bg-accent/20 border border-accent/40 flex items-center justify-center text-accent shrink-0">
                         {selectedProject.category === "Desktop App" ? <Laptop size={18} /> : <Layers size={18} />}
@@ -886,7 +886,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                             }
                           }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d14]/30 via-transparent to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c13]/30 via-transparent to-transparent pointer-events-none" />
                       </div>
                     )}
 
@@ -1007,7 +1007,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                   </div>
 
                   {/* Sticky Footer with Direct Actions */}
-                  <div className="sticky bottom-0 z-20 px-5 sm:px-7 py-3.5 sm:py-4 border-t border-white/10 bg-[#0c0d14] flex items-center justify-between gap-3 shrink-0">
+                  <div className="sticky bottom-0 z-20 px-5 sm:px-7 py-3.5 sm:py-4 border-t border-white/10 bg-surface flex items-center justify-between gap-3 shrink-0">
                     <div className="text-xs text-text-dim font-mono">
                       Status: <span className="text-accent font-semibold">{selectedProject.isProduction ? "Production Release" : "Functional Application"}</span>
                     </div>
@@ -1038,7 +1038,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                           href={selectedProject.downloadUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-5 py-2 rounded-xl bg-accent hover:bg-accent/90 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_15px_rgba(61,90,254,0.3)] transition-all focus-visible:ring-2 focus-visible:ring-white"
+                          className="px-5 py-2 rounded-xl bg-accent-solid hover:bg-accent-solid-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-accent transition-all focus-visible:ring-2 focus-visible:ring-white"
                         >
                           <Download size={14} />
                           <span>Download .exe ({selectedProject.downloadSize ? "74.8 MB" : "Build"})</span>
@@ -1048,7 +1048,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                           href={selectedProject.link}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-5 py-2 rounded-xl bg-accent hover:bg-accent/90 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_15px_rgba(61,90,254,0.3)] transition-all focus-visible:ring-2 focus-visible:ring-white"
+                          className="px-5 py-2 rounded-xl bg-accent-solid hover:bg-accent-solid-hover text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-accent transition-all focus-visible:ring-2 focus-visible:ring-white"
                         >
                           <ExternalLink size={14} />
                           <span>Launch App</span>

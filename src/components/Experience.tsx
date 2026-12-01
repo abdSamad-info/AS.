@@ -74,7 +74,7 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="lg:col-span-8 bg-[#0b0c13] border border-white/10 hover:border-white/20 rounded-2xl sm:rounded-3xl p-6 sm:p-8 transition-colors relative group shadow-xl"
+            className="lg:col-span-8 bg-surface border border-glass-border hover:border-accent/35 rounded-2xl sm:rounded-3xl p-6 sm:p-8 transition-colors relative group shadow-xl"
           >
             {/* Top Bar with Role & Status */}
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-white/10">
@@ -157,7 +157,7 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
             className="lg:col-span-4 flex flex-col gap-6"
           >
             {/* Education Box */}
-            <div className="bg-[#0b0c13] border border-white/10 rounded-2xl sm:rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl">
+            <div className="bg-surface border border-glass-border rounded-2xl sm:rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent shrink-0">
                   <GraduationCap size={18} />
@@ -171,7 +171,7 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
               <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-1.5 text-xs">
                 <p className="font-semibold text-white">University of Sindh</p>
                 <p className="text-slate-400">Jamshoro, Sindh, Pakistan</p>
-                <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-accent">
+                <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-secondary">
                   <span>2020 – 2023</span>
                   <span>CGPA: 3.1 / 4.0</span>
                 </div>
@@ -179,10 +179,10 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
             </div>
 
             {/* Certifications & Recognition Box */}
-            <div className="bg-[#0b0c13] border border-white/10 rounded-2xl sm:rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl flex-1 flex flex-col justify-between">
+            <div className="bg-surface border border-glass-border rounded-2xl sm:rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary shrink-0">
                     <Award size={18} />
                   </div>
                   <div>
@@ -207,7 +207,7 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
               {onOpenResume && (
                 <button
                   onClick={onOpenResume}
-                  className="w-full mt-4 py-2.5 px-4 rounded-xl bg-accent/10 hover:bg-accent text-accent hover:text-white border border-accent/30 hover:border-accent text-xs font-semibold tracking-wide transition-all duration-200 flex items-center justify-center gap-2 active:scale-95"
+                  className="w-full mt-4 py-2.5 px-4 rounded-xl bg-accent/10 hover:bg-accent-solid text-accent hover:text-white border border-accent/30 hover:border-accent-solid text-xs font-semibold tracking-wide transition-all duration-200 flex items-center justify-center gap-2 active:scale-95"
                 >
                   <FileText size={14} />
                   <span>Open Full Interactive Resume</span>
