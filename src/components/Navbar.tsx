@@ -31,9 +31,9 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
   }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-[100] h-16 bg-canvas/95 border-b border-hairline">
-      {/* Strict 3-Zone Top Bar Contract separated by gap-8 */}
-      <div className="max-w-7xl mx-auto h-full px-5 sm:px-6 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-[100] h-15 sm:h-16 w-full max-w-full bg-canvas/95 border-b border-hairline">
+      {/* Strict 3-Zone Top Bar Contract */}
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#"
@@ -56,13 +56,13 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Single Primary Action on Desktop, Menu Toggle on Mobile */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Single Primary Action on Desktop, Compact Controls on Mobile */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {onOpenResume ? (
             <button
               type="button"
               onClick={onOpenResume}
-              className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-md bg-accent-solid hover:bg-accent-hover text-accent-contrast text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-accent-solid hover:bg-accent-hover text-accent-contrast text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <FileText size={14} />
               <span>Resume</span>
@@ -70,16 +70,27 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
           ) : (
             <a
               href="#contact"
-              className="hidden md:inline-flex items-center px-4 py-2 rounded-md bg-accent-solid hover:bg-accent-hover text-accent-contrast text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center px-4 py-2 rounded-sm bg-accent-solid hover:bg-accent-hover text-accent-contrast text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
             >
               Contact
             </a>
           )}
 
+          {onOpenResume && (
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-accent-solid hover:bg-accent-hover text-accent-contrast text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <FileText size={13} />
+              <span>CV</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="md:hidden w-10 h-10 flex items-center justify-center rounded-md border border-hairline bg-surface text-primary hover:border-strong transition-colors"
+            className="md:hidden w-9 h-9 flex items-center justify-center rounded-sm border border-hairline bg-surface text-primary hover:border-strong transition-colors"
             aria-label="Open navigation menu"
             aria-expanded={isOpen}
             aria-controls="mobile-menu-drawer"

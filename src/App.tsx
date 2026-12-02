@@ -69,7 +69,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-canvas text-primary relative transition-colors duration-200">
+      <div className="min-h-screen w-full max-w-full overflow-x-clip bg-canvas text-primary relative transition-colors duration-200">
         {/* Accessible Keyboard Navigation Skip Link */}
         <a
           href="#main-content"
@@ -81,7 +81,7 @@ export default function App() {
         <Scroll3DLine />
         <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
-        <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
+        <main id="main-content" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip focus:outline-none">
           <Hero />
           <Projects onModalStateChange={setIsProjectModalOpen} />
           <About onOpenResume={() => setIsResumeOpen(true)} />

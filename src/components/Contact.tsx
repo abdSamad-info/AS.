@@ -98,8 +98,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20 bg-transparent">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+    <section id="contact" className="py-14 sm:py-20 bg-transparent">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-8">
           <p className="text-xs font-mono text-accent font-semibold mb-2">05. Contact &amp; Inquiries</p>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-primary">
@@ -107,9 +107,9 @@ export default function Contact() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface/95">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface/95 overflow-hidden">
           {/* Left 5 Columns: Direct Channels (Scraper-Protected) */}
-          <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-hairline p-6 sm:p-8 flex flex-col justify-between gap-8">
+          <div className="lg:col-span-5 min-w-0 border-b lg:border-b-0 lg:border-r border-hairline p-5 sm:p-8 flex flex-col justify-between gap-8">
             <div>
               <p className="text-sm text-secondary leading-relaxed mb-6">
                 Available for remote and on-site software engineering roles, backend API performance work, custom Shopify integrations, and PostgreSQL optimization.
@@ -125,7 +125,7 @@ export default function Contact() {
                       {revealedEmail ? (
                         <a
                           href={`mailto:${revealedEmail}`}
-                          className="text-sm font-mono font-medium text-accent hover:underline truncate block"
+                          className="text-xs sm:text-sm font-mono font-medium text-accent hover:underline break-all block"
                         >
                           {revealedEmail}
                         </a>
@@ -206,7 +206,7 @@ export default function Contact() {
           </div>
 
           {/* Right 7 Columns: Direct Message Form with Honeypot */}
-          <div className="lg:col-span-7 p-6 sm:p-8">
+          <div className="lg:col-span-7 min-w-0 p-5 sm:p-8">
             <h3 className="text-lg font-bold text-primary mb-1">Send a Direct Message</h3>
             <p className="text-xs text-muted mb-6">
               Prefer the form for fastest response — delivered directly to my inbox without exposing personal details to scrapers.

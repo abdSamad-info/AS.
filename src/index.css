@@ -89,12 +89,16 @@ html.light {
   html {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
+    overflow-x: clip;
+    max-width: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";

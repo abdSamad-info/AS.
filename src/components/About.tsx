@@ -101,8 +101,8 @@ export default function About({ onOpenResume }: AboutProps) {
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-20 border-b border-hairline bg-transparent">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+    <section id="about" className="py-14 sm:py-20 border-b border-hairline bg-transparent">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-8">
           <p className="text-xs font-mono text-accent font-semibold mb-2">02. Professional Profile</p>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-primary">
@@ -111,9 +111,9 @@ export default function About({ onOpenResume }: AboutProps) {
         </div>
 
         {/* 12-Column Swiss Architectural Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface/95">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface/95 overflow-hidden">
           {/* Left 4 Columns: Portrait & Key Facts */}
-          <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-hairline p-6 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-4 min-w-0 border-b lg:border-b-0 lg:border-r border-hairline p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div className="aspect-[4/5] w-full overflow-hidden rounded-sm border border-hairline bg-elevated">
               <img
                 src={imgSrc}
@@ -149,8 +149,8 @@ export default function About({ onOpenResume }: AboutProps) {
           </div>
 
           {/* Right 8 Columns: High-Contrast Scannable Engineering Profile */}
-          <div className="lg:col-span-8 flex flex-col justify-between">
-            <div className="p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-8 min-w-0 flex flex-col justify-between">
+            <div className="p-5 sm:p-8 space-y-6">
               <div>
                 <h3 className="text-xl sm:text-2xl font-bold text-primary leading-snug max-w-2xl text-balance mb-3">
                   Backend-focused Software Engineer shipping production Shopify apps and fast APIs.

@@ -429,7 +429,7 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
       aria-labelledby="projects-heading"
       className="py-12 sm:py-16 border-b border-hairline bg-transparent"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Header — Straight into 6-Project Grid (No Overkill Search/Filter) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
@@ -470,9 +470,9 @@ export default function Projects({ onModalStateChange }: ProjectsProps) {
                       setSelectedProject(project);
                     }
                   }}
-                  className="group border-r border-b border-hairline bg-surface/95 hover:bg-elevated/60 transition-colors p-6 flex flex-col justify-between gap-5 cursor-pointer focus-visible:ring-2 focus-visible:ring-accent"
+                  className="group min-w-0 overflow-hidden border-r border-b border-hairline bg-surface/95 hover:bg-elevated/60 transition-colors p-5 sm:p-6 flex flex-col justify-between gap-5 cursor-pointer focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <div>
+                  <div className="min-w-0">
                     {/* Unboxed Metadata Line */}
                     <div className="flex items-center justify-between gap-2 text-xs font-mono text-muted mb-3">
                       <span className="tabular-nums truncate">

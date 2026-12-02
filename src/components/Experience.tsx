@@ -84,9 +84,9 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="py-16 sm:py-20 border-b border-hairline bg-transparent"
+      className="py-14 sm:py-20 border-b border-hairline bg-transparent"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-mono text-accent font-semibold mb-2">03. Work Experience</p>
@@ -100,9 +100,9 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
         </div>
 
         {/* 12-Column Swiss Hairline Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface/95">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface/95 overflow-hidden">
           {/* Left 8 Columns: Current Production Role */}
-          <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-8 min-w-0 p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div>
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b border-hairline">
                 <div>
@@ -149,8 +149,8 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
           </div>
 
           {/* Right 4 Columns: Education & Credentials */}
-          <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-hairline divide-y divide-hairline flex flex-col justify-between bg-elevated/35">
-            <div className="p-6">
+          <div className="lg:col-span-4 min-w-0 border-t lg:border-t-0 lg:border-l border-hairline divide-y divide-hairline flex flex-col justify-between bg-elevated/35">
+            <div className="p-5 sm:p-6">
               <p className="text-xs font-mono text-accent font-semibold mb-2">Education</p>
               <h4 className="text-base font-bold text-primary">
                 {config.education?.degree || "BS in Computer Science"}
@@ -158,7 +158,7 @@ export default function Experience({ onOpenResume }: ExperienceProps) {
               <p className="text-xs text-secondary mt-1">
                 {config.education?.institution || "University of Sindh · Jamshoro, Pakistan"}
               </p>
-              <div className="mt-3 pt-3 border-t border-hairline flex items-center justify-between text-xs font-mono tabular-nums text-muted">
+              <div className="mt-3 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs font-mono tabular-nums text-muted">
                 <span>{config.education?.period || "Jan 2020 – Dec 2023"}</span>
                 <span className="text-secondary">4-Year Degree</span>
               </div>

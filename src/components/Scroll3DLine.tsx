@@ -75,15 +75,25 @@ export default function Scroll3DLine() {
       return;
     }
 
+    const getViewportSize = () => {
+      const w = Math.max(mountEl.clientWidth || document.documentElement.clientWidth || window.innerWidth, 1);
+      const h = Math.max(mountEl.clientHeight || window.innerHeight, 1);
+      return { w, h };
+    };
+
+    const initialSize = getViewportSize();
+
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(initialSize.w, initialSize.h, false);
     renderer.setClearColor(0x000000, 0);
 
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
+    renderer.domElement.style.maxWidth = "100%";
+    renderer.domElement.style.maxHeight = "100%";
     renderer.domElement.style.display = "block";
     mountEl.appendChild(renderer.domElement);
 
@@ -99,11 +109,11 @@ export default function Scroll3DLine() {
 
     const camera = new THREE.PerspectiveCamera(
       48,
-      window.innerWidth / Math.max(window.innerHeight, 1),
+      initialSize.w / initialSize.h,
       0.1,
       100
     );
-    camera.position.set(0, 0, window.innerWidth < 768 ? 14 : 11);
+    camera.position.set(0, 0, initialSize.w < 768 ? 14.5 : 11);
 
     // Balanced warm/cool lighting rig
     const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.2);
@@ -117,20 +127,19 @@ export default function Scroll3DLine() {
     // 1. COMPOSITE 3D ARCHITECTURAL MODULE (Multi-part THREE.Group)
     // =========================================================================
     const moduleGroup = new THREE.Group();
-    const updateModulePlacement = () => {
-      const w = window.innerWidth;
+    const updateModulePlacement = (w: number) => {
       if (w < 640) {
-        moduleGroup.position.set(0.9, 1.6, -2.5);
-        moduleGroup.scale.setScalar(0.68);
+        moduleGroup.position.set(0.35, 1.85, -3.2);
+        moduleGroup.scale.setScalar(0.55);
       } else if (w < 1024) {
-        moduleGroup.position.set(2.4, 0.7, -2.0);
-        moduleGroup.scale.setScalar(0.85);
+        moduleGroup.position.set(2.2, 0.7, -2.2);
+        moduleGroup.scale.setScalar(0.8);
       } else {
         moduleGroup.position.set(3.6, 0.35, -1.8);
         moduleGroup.scale.setScalar(1.0);
       }
     };
-    updateModulePlacement();
+    updateModulePlacement(initialSize.w);
     scene.add(moduleGroup);
 
     // Part A: Outer Geodesic Wireframe Lattice
@@ -299,16 +308,19 @@ export default function Scroll3DLine() {
     };
 
     const handleResize = () => {
-      const w = window.innerWidth;
-      const h = Math.max(window.innerHeight, 1);
+      const { w, h } = getViewportSize();
       camera.aspect = w / h;
-      camera.position.z = w < 768 ? 14 : 11;
+      camera.position.z = w < 768 ? 14.5 : 11;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(w, h);
-      updateModulePlacement();
+      renderer.setSize(w, h, false);
+      updateModulePlacement(w);
       updateScrollTarget();
     };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(handleResize) : null;
+    resizeObserver?.observe(mountEl);
 
     window.addEventListener("scroll", updateScrollTarget, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -489,6 +501,7 @@ export default function Scroll3DLine() {
 
     return () => {
       disposed = true;
+      resizeObserver?.disconnect();
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(frameId);
       window.removeEventListener("scroll", updateScrollTarget);
@@ -526,14 +539,14 @@ export default function Scroll3DLine() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      className="pointer-events-none fixed top-0 left-0 w-full max-w-[100vw] h-[100dvh] z-0 overflow-hidden select-none"
     >
       {/* Layer A: Interactive Three.js 3D Module & Connected Node-Line Network */}
-      <div ref={canvasMountRef} className="absolute inset-0" />
+      <div ref={canvasMountRef} className="absolute inset-0 w-full h-full overflow-hidden" />
 
       {/* Layer B: Scroll-Drawn Architectural Connecting Spine */}
       <svg
-        className="w-full h-full absolute inset-0 opacity-35 sm:opacity-45"
+        className="w-full h-full max-w-full absolute inset-0 opacity-25 sm:opacity-40"
         viewBox="0 0 1440 4800"
         fill="none"
         preserveAspectRatio="none"

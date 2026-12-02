@@ -59,8 +59,8 @@ const familiarStack: CoreTool[] = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-16 sm:py-20 border-b border-hairline bg-transparent">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+    <section id="skills" className="py-14 sm:py-20 border-b border-hairline bg-transparent">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-mono text-accent font-semibold mb-2">
@@ -76,20 +76,20 @@ export default function Skills() {
         </div>
 
         {/* Balanced 2-Column Swiss Hairline Matrix (6 + 6 = 12 Core Tools, Zero Empty Cells) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 border border-hairline bg-surface/95 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+        <div className="grid grid-cols-1 lg:grid-cols-2 border border-hairline bg-surface/95 divide-y lg:divide-y-0 lg:divide-x divide-hairline overflow-hidden">
           {/* Column 1: Daily Production Stack */}
-          <div className="flex flex-col">
-            <div className="px-6 py-4 border-b border-hairline bg-elevated/45 flex items-center justify-between gap-3">
+          <div className="flex flex-col min-w-0">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-hairline bg-elevated/45 flex items-center justify-between gap-3">
               <h3 className="text-sm font-bold text-primary">
                 <span className="font-mono text-accent mr-2 tabular-nums">01.</span>
                 Daily Production Stack
               </h3>
-              <span className="text-xs font-mono tabular-nums text-muted">6 Core</span>
+              <span className="text-xs font-mono tabular-nums text-muted shrink-0">6 Core</span>
             </div>
 
             <ul className="divide-y divide-hairline flex-1">
               {dailyStack.map((tool) => (
-                <li key={tool.name} className="px-6 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+                <li key={tool.name} className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
                   <span className="text-xs sm:text-sm font-mono font-semibold text-primary shrink-0">
                     {tool.name}
                   </span>
@@ -102,18 +102,18 @@ export default function Skills() {
           </div>
 
           {/* Column 2: Familiar & Supporting */}
-          <div className="flex flex-col">
-            <div className="px-6 py-4 border-b border-hairline bg-elevated/45 flex items-center justify-between gap-3">
+          <div className="flex flex-col min-w-0">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-hairline bg-elevated/45 flex items-center justify-between gap-3">
               <h3 className="text-sm font-bold text-primary">
                 <span className="font-mono text-accent mr-2 tabular-nums">02.</span>
                 Familiar &amp; Supporting
               </h3>
-              <span className="text-xs font-mono tabular-nums text-muted">6 Tools</span>
+              <span className="text-xs font-mono tabular-nums text-muted shrink-0">6 Tools</span>
             </div>
 
             <ul className="divide-y divide-hairline flex-1">
               {familiarStack.map((tool) => (
-                <li key={tool.name} className="px-6 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+                <li key={tool.name} className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
                   <span className="text-xs sm:text-sm font-mono font-semibold text-primary shrink-0">
                     {tool.name}
                   </span>
