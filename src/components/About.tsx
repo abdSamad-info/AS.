@@ -1,9 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
-import { Server, Database, ChevronRight, Gauge, ShoppingBag, ShieldCheck } from "lucide-react";
-
-interface AboutProps {
-  onOpenResume?: () => void;
-}
+import { Code2, Server, ShoppingBag } from "lucide-react";
+import { motion } from "motion/react";
 
 interface ProfileConfig {
   experienceYears?: string;
@@ -13,16 +10,30 @@ interface ProfileConfig {
   period?: string;
 }
 
-export default function About({ onOpenResume }: AboutProps) {
-  const startCareerDate = new Date(2025, 4, 1);
-  const now = new Date();
-  const diffInMonths =
-    (now.getFullYear() - startCareerDate.getFullYear()) * 12 +
-    (now.getMonth() - startCareerDate.getMonth());
-  const dynamicYears = Math.max(1.6, Number((diffInMonths / 12).toFixed(1)));
+const pillars = [
+  {
+    icon: Server,
+    title: "Backend, APIs & Latency",
+    description:
+      "Primary depth in Node.js, Express, PostgreSQL, and MongoDB — tracing p95/p99 latency spikes, indexing queries, caching, and deploying on Google Cloud.",
+  },
+  {
+    icon: Code2,
+    title: "Full-Stack JS & Personal Apps",
+    description:
+      "Full-stack web and desktop apps built with TypeScript, React, Next.js, and Electron — including personal projects like Forge and Electrica.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Production Shopify Apps",
+    description:
+      "Built Presia and Varia, contributed to Alira. Live on real stores, with Liquid storefront templates, webhooks, and app configurations.",
+  },
+];
 
+export default function About() {
   const [profile, setProfile] = useState<ProfileConfig>({
-    experienceYears: `${dynamicYears}+`,
+    experienceYears: "1.7+",
     currentRole: "Software Engineer",
     currentCompany: "Glacier Agency",
     location: "Toronto, Canada (Remote)",
@@ -39,14 +50,27 @@ export default function About({ onOpenResume }: AboutProps) {
             setProfile((prev) => ({
               ...prev,
               ...data,
-              experienceYears: data.experienceYears || `${dynamicYears}+`,
+              experienceYears:
+                data.experienceYears && data.experienceYears !== "1.6+"
+                  ? data.experienceYears
+                  : "1.7+",
             }));
           }
         }
       } catch {
         try {
           const local = localStorage.getItem("portfolio_profile_config");
-          if (local) setProfile(JSON.parse(local));
+          if (local) {
+            const parsed = JSON.parse(local);
+            setProfile((prev) => ({
+              ...prev,
+              ...parsed,
+              experienceYears:
+                parsed.experienceYears && parsed.experienceYears !== "1.6+"
+                  ? parsed.experienceYears
+                  : "1.7+",
+            }));
+          }
         } catch {}
       }
     };
@@ -60,7 +84,7 @@ export default function About({ onOpenResume }: AboutProps) {
     };
     window.addEventListener("portfolio-profile-updated", handleUpdated);
     return () => window.removeEventListener("portfolio-profile-updated", handleUpdated);
-  }, [dynamicYears]);
+  }, []);
 
   const [imgSrc, setImgSrc] = useState<string>("/api/images/profile");
   const [retryCount, setRetryCount] = useState<number>(0);
@@ -77,47 +101,32 @@ export default function About({ onOpenResume }: AboutProps) {
     }
   }, [retryCount]);
 
-  const displayYears = profile.experienceYears || `${dynamicYears}+`;
-
-  const highlights = [
-    {
-      icon: Gauge,
-      label: "Latency & Query Profiling",
-      detail:
-        "Trace slow REST & GraphQL endpoints in production, remove in-loop DB reads/writes and repeated queries, and add missing PostgreSQL/MongoDB indexes and caching.",
-    },
-    {
-      icon: ShoppingBag,
-      label: "Shopify Merchant Systems",
-      detail:
-        "Own Presia and Varia end-to-end and contributed to Alira at Glacier Agency — spanning App Bridge, GraphQL Admin & Billing APIs, pricing engines, and GCS file pipelines.",
-    },
-    {
-      icon: ShieldCheck,
-      label: "Data Models & Security First",
-      detail:
-        "Design around failure cases and concurrency before coding. Enforce OAuth 2.0, JWT, and HttpOnly sessions across PostgreSQL, MongoDB, and Firestore.",
-    },
-  ];
-
   return (
-    <section id="about" className="py-14 sm:py-20 border-b border-hairline bg-transparent">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="mb-8">
-          <p className="text-xs font-mono text-accent font-semibold mb-2">02. Professional Profile</p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-primary">
-            About &amp; Engineering Approach
+    <section id="about" aria-labelledby="about-heading" className="w-full py-16 sm:py-24 border-b border-hairline">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 sm:mb-12">
+          <p className="text-xs font-mono font-semibold text-[var(--secondary-bright)] mb-2">02. About Me</p>
+          <h2
+            id="about-heading"
+            className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-primary"
+          >
+            Backend-Focused Full-Stack Software Engineer
           </h2>
         </div>
 
-        {/* 12-Column Swiss Architectural Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface/95 overflow-hidden">
-          {/* Left 4 Columns: Portrait & Key Facts */}
-          <div className="lg:col-span-4 min-w-0 border-b lg:border-b-0 lg:border-r border-hairline p-5 sm:p-6 flex flex-col justify-between gap-5">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-sm border border-hairline bg-elevated">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+        >
+          {/* Left 4 Columns: Portrait */}
+          <div className="lg:col-span-4 min-w-0 space-y-4">
+            <div className="aspect-[4/5] w-full max-w-sm lg:max-w-none overflow-hidden rounded-2xl border border-hairline bg-surface/90">
               <img
                 src={imgSrc}
-                alt="Abdul Samad"
+                alt="Abdul Samad portrait"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
                 loading="eager"
@@ -125,107 +134,62 @@ export default function About({ onOpenResume }: AboutProps) {
               />
             </div>
 
-            <div className="pt-4 border-t border-hairline space-y-1">
-              <p className="text-sm font-bold text-primary">Abdul Samad</p>
-              <p className="text-xs font-mono text-secondary">
-                {profile.currentRole || "Software Engineer"} · {profile.currentCompany || "Glacier Agency"}
+            <div className="px-1 space-y-1">
+              <p className="font-display text-base font-bold text-primary">Abdul Samad</p>
+              <p className="text-sm text-secondary">
+                {profile.currentRole || "Software Engineer"} at {profile.currentCompany || "Glacier Agency"}
+              </p>
+              <p className="text-xs font-mono text-muted">Karachi, Pakistan · Remote &amp; On-Site Ready</p>
+            </div>
+          </div>
+
+          {/* Right 8 Columns: Consistent, High-Contrast Engineering Profile */}
+          <div className="lg:col-span-8 min-w-0 space-y-6">
+            <div className="rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm p-6 sm:p-8 space-y-4 text-[15px] sm:text-base text-secondary leading-relaxed">
+              <p className="font-display text-lg sm:text-xl font-bold text-primary leading-snug">
+                I&apos;m a full-stack JavaScript &amp; TypeScript engineer with primary focus on backend systems,
+                production API performance, and scalable database architecture.
+              </p>
+              <p>
+                With{" "}
+                <strong className="font-semibold text-primary">{profile.experienceYears || "1.7+"} years</strong> of
+                hands-on production experience across{" "}
+                <strong className="font-semibold text-primary">
+                  Node.js, Express, React, Next.js, TypeScript, PostgreSQL, MongoDB, and Google Cloud Platform
+                </strong>
+                , I diagnose slow REST &amp; GraphQL endpoints, eliminate redundant database queries, design indexed
+                schemas, and ship reliable web services end-to-end.
+              </p>
+              <p>
+                At <strong className="font-semibold text-primary">Glacier Agency</strong>, I build and maintain live
+                Shopify apps (<strong className="font-semibold text-primary">Presia</strong> and{" "}
+                <strong className="font-semibold text-primary">Varia</strong>), contribute to{" "}
+                <strong className="font-semibold text-primary">Alira</strong>, and write Liquid storefront
+                customizations and webhook integrations. Outside agency work, I build personal tools like{" "}
+                <strong className="font-semibold text-primary">Forge</strong> (my Electron + Vite desktop workspace) and{" "}
+                <strong className="font-semibold text-primary">Electrica</strong>.
               </p>
             </div>
 
-            <div className="grid grid-cols-3 border border-hairline divide-x divide-hairline text-center bg-elevated/35">
-              <div className="py-3 px-2">
-                <span className="text-base font-bold font-mono tabular-nums text-accent block">3 Live</span>
-                <span className="text-[11px] font-mono text-muted">Shopify</span>
-              </div>
-              <div className="py-3 px-2">
-                <span className="text-base font-bold font-mono tabular-nums text-primary block">{displayYears}</span>
-                <span className="text-[11px] font-mono text-muted">Years</span>
-              </div>
-              <div className="py-3 px-2">
-                <span className="text-base font-bold font-mono text-primary block">GCP</span>
-                <span className="text-[11px] font-mono text-muted">Cloud</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right 8 Columns: High-Contrast Scannable Engineering Profile */}
-          <div className="lg:col-span-8 min-w-0 flex flex-col justify-between">
-            <div className="p-5 sm:p-8 space-y-6">
-              <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-primary leading-snug max-w-2xl text-balance mb-3">
-                  Backend-focused Software Engineer shipping production Shopify apps and fast APIs.
-                </h3>
-                <p className="text-sm sm:text-[15px] text-primary/90 leading-relaxed max-w-3xl">
-                  Currently at <strong className="font-semibold text-primary">Glacier Agency (Toronto, Remote)</strong>, working across the full stack with primary depth in API performance, database modeling, and Shopify merchant infrastructure. Outside client work, I build desktop tools like Forge and am{" "}
-                  <strong className="font-semibold text-accent">open to Remote &amp; On-Site software engineering roles</strong>.
-                </p>
-              </div>
-
-              {/* Scannable 3-Row Technical Focus List */}
-              <div className="border border-hairline divide-y divide-hairline bg-canvas/60">
-                {highlights.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={item.label} className="p-4 flex items-start gap-3.5">
-                      <div className="w-8 h-8 rounded-sm bg-accent-soft border border-accent/25 flex items-center justify-center text-accent shrink-0 mt-0.5">
-                        <Icon size={15} />
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-mono font-semibold uppercase tracking-wide text-primary mb-1">
-                          {item.label}
-                        </h4>
-                        <p className="text-xs sm:text-sm text-secondary leading-relaxed">
-                          {item.detail}
-                        </p>
-                      </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {pillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm p-5 sm:p-6 flex flex-col gap-3"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+                      <Icon size={18} />
                     </div>
-                  );
-                })}
-              </div>
+                    <h3 className="font-display text-base font-bold text-primary">{pillar.title}</h3>
+                    <p className="text-[13px] sm:text-sm text-secondary leading-relaxed">{pillar.description}</p>
+                  </div>
+                );
+              })}
             </div>
-
-            {/* Bottom 2-Column Technical Focus Row */}
-            <div className="border-t border-hairline grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-              <div className="p-5 sm:p-6 flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-sm bg-accent-soft border border-accent/25 flex items-center justify-center text-accent shrink-0">
-                  <Server size={17} />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-primary mb-1">API &amp; System Design</h4>
-                  <p className="text-xs text-secondary leading-relaxed">
-                    REST &amp; Shopify GraphQL Admin APIs, p95/p99 endpoint tracing, N+1 elimination, and OAuth 2.0 / JWT auth.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-sm bg-accent-soft border border-accent/25 flex items-center justify-center text-accent shrink-0">
-                  <Database size={17} />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-primary mb-1">Databases &amp; Cloud</h4>
-                  <p className="text-xs text-secondary leading-relaxed">
-                    PostgreSQL composite indexing, MongoDB aggregation pipelines, Firestore, and automated GCS pipelines.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {onOpenResume && (
-              <div className="px-6 sm:px-8 py-4 border-t border-hairline bg-elevated/45 flex items-center justify-between">
-                <span className="text-xs font-mono text-secondary">Complete CV &amp; verified production background</span>
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline cursor-pointer"
-                >
-                  <span>View Full CV</span>
-                  <ChevronRight size={14} />
-                </button>
-              </div>
-            )}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

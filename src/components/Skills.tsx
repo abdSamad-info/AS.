@@ -1,129 +1,120 @@
-interface CoreTool {
-  name: string;
-  usage: string;
+import { motion } from "motion/react";
+
+interface SkillGroup {
+  index: string;
+  title: string;
+  description: string;
+  tools: string[];
 }
 
-const dailyStack: CoreTool[] = [
+const skillGroups: SkillGroup[] = [
   {
-    name: "TypeScript",
-    usage: "End-to-end strict typing across backend services and React apps",
+    index: "01",
+    title: "Backend & API Engineering",
+    description: "Production Node.js & Express APIs, latency profiling, authentication, and real-time services.",
+    tools: [
+      "Node.js",
+      "Express.js",
+      "REST & GraphQL APIs",
+      "p95/p99 Latency & Caching",
+      "OAuth 2.0 & JWT Auth",
+      "Socket.io WebSockets",
+    ],
   },
   {
-    name: "Node.js & Express",
-    usage: "Production REST/GraphQL APIs, p95/p99 tracing, and webhook pipelines",
+    index: "02",
+    title: "Databases & Google Cloud",
+    description: "Schema design, query indexing, cloud storage, and zero-downtime GCP production deploys.",
+    tools: [
+      "PostgreSQL & Indexing",
+      "MongoDB",
+      "Firestore",
+      "Google Cloud Platform (GCP)",
+      "App Engine & Cloud Storage",
+      "Docker",
+    ],
   },
   {
-    name: "PostgreSQL",
-    usage: "Multi-tenant schema modeling, composite indexing, and connection pooling",
+    index: "03",
+    title: "JavaScript & Frontend",
+    description: "Modern reactive UIs, strict TypeScript codebases, and cross-platform desktop apps.",
+    tools: [
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Electron & Vite",
+    ],
   },
   {
-    name: "Shopify Platform",
-    usage: "App Bridge, GraphQL Admin & Billing APIs, OAuth 2.0, and HMAC webhooks",
-  },
-  {
-    name: "React & Next.js",
-    usage: "Embedded Shopify merchant dashboards and full-stack web interfaces",
-  },
-  {
-    name: "Google Cloud (GCP)",
-    usage: "App Engine deployments, Cloud SQL, Cloud Storage pipelines, Secret Manager",
-  },
-];
-
-const familiarStack: CoreTool[] = [
-  {
-    name: "MongoDB",
-    usage: "Aggregation pipelines, compound indexes, and atomic concurrency locks",
-  },
-  {
-    name: "OAuth 2.0 & JWT",
-    usage: "Session tokens, HttpOnly/SameSite cookies, OTP, and RBAC authorization",
-  },
-  {
-    name: "Firestore",
-    usage: "Per-shop merchant widget configuration and real-time document sync",
-  },
-  {
-    name: "Socket.io",
-    usage: "Low-latency WebSocket event channels for live messaging and tickets",
-  },
-  {
-    name: "Docker",
-    usage: "Containerized backend packaging and reproducible runtime environments",
-  },
-  {
-    name: "Electron",
-    usage: "Desktop IPC architectures and offline-first local JSON persistence",
+    index: "04",
+    title: "Shopify Production Stack",
+    description: "Live merchant apps, storefront Liquid templates, and checkout pricing integrations.",
+    tools: [
+      "GraphQL Admin & Billing APIs",
+      "Shopify Webhooks",
+      "Cart Transform",
+      "Shopify App Bridge",
+      "Liquid Templates",
+      "Storefront Configurations",
+    ],
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-14 sm:py-20 border-b border-hairline bg-transparent">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <section id="skills" aria-labelledby="skills-heading" className="w-full py-16 sm:py-24 border-b border-hairline">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
-            <p className="text-xs font-mono text-accent font-semibold mb-2">
-              04. Technical Stack · 12 Core Tools
+            <p className="text-xs font-mono font-semibold text-[var(--secondary-bright)] mb-2">
+              04. Technical Stack
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-primary">
-              Production Stack &amp; Supporting Tools
+            <h2
+              id="skills-heading"
+              className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-primary"
+            >
+              Core Technologies
             </h2>
           </div>
-          <p className="max-w-md text-sm text-secondary leading-relaxed">
-            Focused on the 12 core technologies I ship and maintain in production — split between daily drivers and supporting infrastructure.
+          <p className="max-w-md text-sm sm:text-base text-secondary leading-relaxed">
+            Backend-focused full-stack engineering across Node.js, TypeScript, PERN/MERN, Google Cloud, and Shopify.
           </p>
         </div>
 
-        {/* Balanced 2-Column Swiss Hairline Matrix (6 + 6 = 12 Core Tools, Zero Empty Cells) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 border border-hairline bg-surface/95 divide-y lg:divide-y-0 lg:divide-x divide-hairline overflow-hidden">
-          {/* Column 1: Daily Production Stack */}
-          <div className="flex flex-col min-w-0">
-            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-hairline bg-elevated/45 flex items-center justify-between gap-3">
-              <h3 className="text-sm font-bold text-primary">
-                <span className="font-mono text-accent mr-2 tabular-nums">01.</span>
-                Daily Production Stack
-              </h3>
-              <span className="text-xs font-mono tabular-nums text-muted shrink-0">6 Core</span>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {skillGroups.map((group, idx) => (
+            <motion.div
+              key={group.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.34, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm p-6 sm:p-7 flex flex-col justify-between gap-5 min-w-0"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <h3 className="font-display text-lg font-bold text-primary">{group.title}</h3>
+                  <span className="text-xs font-mono font-semibold text-[var(--secondary-bright)] tabular-nums">
+                    {group.index}
+                  </span>
+                </div>
+                <p className="text-sm text-secondary leading-relaxed">{group.description}</p>
+              </div>
 
-            <ul className="divide-y divide-hairline flex-1">
-              {dailyStack.map((tool) => (
-                <li key={tool.name} className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <span className="text-xs sm:text-sm font-mono font-semibold text-primary shrink-0">
-                    {tool.name}
-                  </span>
-                  <span className="text-xs text-secondary sm:text-right leading-relaxed">
-                    {tool.usage}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 2: Familiar & Supporting */}
-          <div className="flex flex-col min-w-0">
-            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-hairline bg-elevated/45 flex items-center justify-between gap-3">
-              <h3 className="text-sm font-bold text-primary">
-                <span className="font-mono text-accent mr-2 tabular-nums">02.</span>
-                Familiar &amp; Supporting
-              </h3>
-              <span className="text-xs font-mono tabular-nums text-muted shrink-0">6 Tools</span>
-            </div>
-
-            <ul className="divide-y divide-hairline flex-1">
-              {familiarStack.map((tool) => (
-                <li key={tool.name} className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                  <span className="text-xs sm:text-sm font-mono font-semibold text-primary shrink-0">
-                    {tool.name}
-                  </span>
-                  <span className="text-xs text-secondary sm:text-right leading-relaxed">
-                    {tool.usage}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <ul className="pt-4 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-primary/90">
+                {group.tools.map((tool) => (
+                  <li key={tool} className="flex items-center gap-2 min-w-0">
+                    <span className="text-accent font-mono text-xs shrink-0" aria-hidden="true">
+                      /
+                    </span>
+                    <span className="truncate">{tool}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

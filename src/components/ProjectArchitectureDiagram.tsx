@@ -13,17 +13,11 @@ export default function ProjectArchitectureDiagram({
         viewBox="0 0 640 360"
         className="w-full h-full block select-none"
         role="img"
-        aria-label="Alira architecture diagram: Storefront Camera and MediaPipe connected to Express API, Firestore Config, Shopify Billing GraphQL, and Cart Fulfillment"
+        aria-label="Alira Shopify Face Measurement flow: Live Camera or Upload capturing 8 facial metrics, Firestore per-shop settings, Shopify Billing, and Cart Line-Item sync"
       >
         <defs>
-          <pattern id="alira-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path
-              d="M 24 0 L 0 0 0 24"
-              fill="none"
-              stroke="var(--border-hairline)"
-              strokeWidth="0.7"
-              opacity="0.55"
-            />
+          <pattern id="alira-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.85" fill="var(--border-strong)" opacity="0.55" />
           </pattern>
           <marker
             id="alira-arrow"
@@ -38,168 +32,119 @@ export default function ProjectArchitectureDiagram({
           </marker>
         </defs>
 
-        <rect width="640" height="360" fill="var(--bg-canvas)" />
-        <rect width="640" height="360" fill="url(#alira-grid)" />
+        <rect width="640" height="360" fill="var(--bg-elevated)" />
+        <rect width="640" height="360" fill="url(#alira-dots)" />
 
-        {/* Header bar */}
         <text
-          x="24"
-          y="30"
+          x="28"
+          y="32"
           fill="var(--accent-color)"
           fontFamily="var(--font-mono)"
           fontSize="11"
           fontWeight="600"
         >
-          SYSTEM ARCHITECTURE · ALIRA OPTICAL SIZING PIPELINE
+          ALIRA · PRIVACY-FIRST FACE MEASUREMENT FLOW
         </text>
-        <line x1="24" y1="42" x2="616" y2="42" stroke="var(--border-hairline)" strokeWidth="1" />
+        <line x1="28" y1="44" x2="612" y2="44" stroke="var(--border-hairline)" strokeWidth="1" />
 
-        {/* Node 1: Storefront Widget */}
-        <g transform="translate(28, 118)">
-          <rect
-            width="136"
-            height="112"
-            rx="3"
-            fill="var(--bg-surface)"
-            stroke="var(--border-strong)"
-            strokeWidth="1.2"
-          />
-          <rect width="136" height="24" rx="2" fill="var(--bg-elevated)" />
-          <text x="10" y="16" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="600">
-            01. STOREFRONT
+        {/* Step 1: Storefront Capture */}
+        <g transform="translate(28, 112)">
+          <rect width="146" height="122" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+          <text x="14" y="24" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+            01 · STOREFRONT
           </text>
-          <text x="10" y="48" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="700">
-            Camera / Upload
+          <text x="14" y="48" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700">
+            Camera / Photo
           </text>
-          <text x="10" y="67" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="10">
-            Python · MediaPipe
+          <text x="14" y="70" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
+            8 Facial Metrics
           </text>
-          <text x="10" y="84" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-            Facial PD &amp; Frame
+          <text x="14" y="88" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
+            PD · Bridge · Width
           </text>
-          <text x="10" y="98" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-            Dimension Vectors
+          <text x="14" y="104" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
+            Zero Image Storage
           </text>
         </g>
 
-        {/* Connector 1 -> 2 */}
-        <line
-          x1="164"
-          y1="174"
-          x2="218"
-          y2="174"
-          stroke="var(--accent-color)"
-          strokeWidth="1.5"
-          markerEnd="url(#alira-arrow)"
-        />
-        <text x="171" y="165" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-          REST
-        </text>
+        <line x1="174" y1="173" x2="224" y2="173" stroke="var(--accent-color)" strokeWidth="1.5" markerEnd="url(#alira-arrow)" />
 
-        {/* Node 2: Node/Express Core */}
-        <g transform="translate(226, 102)">
-          <rect
-            width="156"
-            height="144"
-            rx="3"
-            fill="var(--bg-surface)"
-            stroke="var(--accent-color)"
-            strokeWidth="1.6"
-          />
-          <rect width="156" height="26" rx="2" fill="var(--accent-soft-color)" />
-          <text x="10" y="17" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="600">
-            02. EXPRESS BACKEND
+        {/* Step 2: App Core */}
+        <g transform="translate(232, 98)">
+          <rect width="160" height="150" rx="10" fill="var(--bg-surface)" stroke="var(--accent-color)" strokeWidth="1.5" />
+          <rect width="160" height="30" rx="10" fill="var(--accent-soft-color)" />
+          <text x="14" y="20" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+            02 · APP BACKEND
           </text>
-          <text x="10" y="50" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="12.5" fontWeight="700">
-            Merchant App Core
+          <text x="14" y="54" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700">
+            Alira App Server
           </text>
-          <text x="10" y="70" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="10">
+          <text x="14" y="74" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="10">
             Node.js · React Admin
           </text>
-          <line x1="10" y1="84" x2="146" y2="84" stroke="var(--border-hairline)" />
-          <text x="10" y="102" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-            · Shop Config Sync
+          <line x1="14" y1="88" x2="146" y2="88" stroke="var(--border-hairline)" />
+          <text x="14" y="106" fill="var(--text-muted)" fontFamily="var(--font-sans)" fontSize="10">
+            • Custom branding &amp; units
           </text>
-          <text x="10" y="118" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-            · Quota Enforcement
+          <text x="14" y="123" fill="var(--text-muted)" fontFamily="var(--font-sans)" fontSize="10">
+            • Quota &amp; billing checks
           </text>
-          <text x="10" y="134" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-            · Cart Property Hook
+          <text x="14" y="140" fill="var(--text-muted)" fontFamily="var(--font-sans)" fontSize="10">
+            • Cart property sync
           </text>
         </g>
 
-        {/* Connectors 2 -> 3A, 3B, 3C */}
-        <path
-          d="M 382 132 L 414 132 L 414 96 L 444 96"
-          fill="none"
-          stroke="var(--accent-color)"
-          strokeWidth="1.4"
-          markerEnd="url(#alira-arrow)"
-        />
-        <line
-          x1="382"
-          y1="174"
-          x2="444"
-          y2="174"
-          stroke="var(--accent-color)"
-          strokeWidth="1.4"
-          markerEnd="url(#alira-arrow)"
-        />
-        <path
-          d="M 382 216 L 414 216 L 414 256 L 444 256"
-          fill="none"
-          stroke="var(--accent-color)"
-          strokeWidth="1.4"
-          markerEnd="url(#alira-arrow)"
-        />
+        <path d="M 392 132 L 420 132 L 420 96 L 444 96" fill="none" stroke="var(--accent-color)" strokeWidth="1.4" markerEnd="url(#alira-arrow)" />
+        <line x1="392" y1="173" x2="444" y2="173" stroke="var(--accent-color)" strokeWidth="1.4" markerEnd="url(#alira-arrow)" />
+        <path d="M 392 214 L 420 214 L 420 252 L 444 252" fill="none" stroke="var(--accent-color)" strokeWidth="1.4" markerEnd="url(#alira-arrow)" />
 
-        {/* Node 3A: Firestore */}
+        {/* Step 3A: Firestore */}
         <g transform="translate(452, 64)">
-          <rect width="160" height="64" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
-          <text x="10" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+          <rect width="160" height="62" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+          <text x="12" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
             FIRESTORE
           </text>
-          <text x="10" y="40" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
-            Per-Shop Configs
+          <text x="12" y="40" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12" fontWeight="700">
+            Per-Shop Widget Config
           </text>
-          <text x="10" y="55" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-            Widget UI &amp; Rules
+          <text x="12" y="54" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
+            Colors · Fonts · mm / cm / in
           </text>
         </g>
 
-        {/* Node 3B: Shopify Billing GraphQL */}
+        {/* Step 3B: Billing */}
         <g transform="translate(452, 142)">
-          <rect width="160" height="64" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
-          <text x="10" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-            BILLING GRAPHQL
+          <rect width="160" height="62" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+          <text x="12" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+            SHOPIFY BILLING
           </text>
-          <text x="10" y="40" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
-            Subscriptions &amp; Quotas
+          <text x="12" y="40" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12" fontWeight="700">
+            Plans &amp; Quotas
           </text>
-          <text x="10" y="55" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-            Plan Tiers &amp; Metering
+          <text x="12" y="54" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
+            GraphQL Subscriptions
           </text>
         </g>
 
-        {/* Node 3C: Shopify Order Fulfillment */}
+        {/* Step 3C: Cart Sync */}
         <g transform="translate(452, 220)">
-          <rect width="160" height="64" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
-          <text x="10" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-            SHOPIFY ORDERS
+          <rect width="160" height="62" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+          <text x="12" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+            SHOPIFY CART
           </text>
-          <text x="10" y="40" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
-            Cart Line-Item Sync
+          <text x="12" y="40" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12" fontWeight="700">
+            Order Line-Item Sync
           </text>
-          <text x="10" y="55" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-            Fulfillment Metadata
+          <text x="12" y="54" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
+            Ready for Fulfillment
           </text>
         </g>
 
         {!compact && (
-          <g transform="translate(24, 326)">
-            <line x1="0" y1="-12" x2="592" y2="-12" stroke="var(--border-hairline)" />
+          <g transform="translate(28, 326)">
+            <line x1="0" y1="-12" x2="584" y2="-12" stroke="var(--border-hairline)" />
             <text x="0" y="8" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="10">
-              ROLE: CORE CONTRIBUTOR · MULTI-TENANT FIRESTORE + SHOPIFY BILLING GRAPHQL
+              KORDESC · CORE CONTRIBUTOR · PRIVACY-FIRST STOREFRONT SIZING
             </text>
           </g>
         )}
@@ -213,17 +158,11 @@ export default function ProjectArchitectureDiagram({
         viewBox="0 0 640 360"
         className="w-full h-full block select-none"
         role="img"
-        aria-label="Cinema Ticket System architecture diagram: Concurrent Clients to Express API, Atomic Seat-Lock Guard, MongoDB Compound Index and Aggregation Pipeline with 30 percent faster queries"
+        aria-label="Cinema Ticket System booking architecture: Simultaneous seat requests coordinated through Express and MongoDB atomic seat-locking"
       >
         <defs>
-          <pattern id="cinema-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path
-              d="M 24 0 L 0 0 0 24"
-              fill="none"
-              stroke="var(--border-hairline)"
-              strokeWidth="0.7"
-              opacity="0.55"
-            />
+          <pattern id="cinema-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.85" fill="var(--border-strong)" opacity="0.55" />
           </pattern>
           <marker
             id="cinema-arrow"
@@ -238,133 +177,106 @@ export default function ProjectArchitectureDiagram({
           </marker>
         </defs>
 
-        <rect width="640" height="360" fill="var(--bg-canvas)" />
-        <rect width="640" height="360" fill="url(#cinema-grid)" />
+        <rect width="640" height="360" fill="var(--bg-elevated)" />
+        <rect width="640" height="360" fill="url(#cinema-dots)" />
 
         <text
-          x="24"
-          y="30"
+          x="28"
+          y="32"
           fill="var(--accent-color)"
           fontFamily="var(--font-mono)"
           fontSize="11"
           fontWeight="600"
         >
-          CONCURRENCY FLOW · ATOMIC SEAT-LOCKING &amp; INDEXED QUERIES
+          CINEMA TICKET SYSTEM · ATOMIC SEAT RESERVATION FLOW
         </text>
-        <line x1="24" y1="42" x2="616" y2="42" stroke="var(--border-hairline)" strokeWidth="1" />
+        <line x1="28" y1="44" x2="612" y2="44" stroke="var(--border-hairline)" strokeWidth="1" />
 
         {/* Concurrent Clients */}
-        <g transform="translate(24, 92)">
-          <rect width="124" height="62" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
-          <text x="10" y="21" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-            CLIENT A · SEAT C4
+        <g transform="translate(28, 94)">
+          <rect width="128" height="64" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+          <text x="12" y="22" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
+            USER A · SEAT C4
           </text>
-          <text x="10" y="42" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
+          <text x="12" y="44" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="700">
             POST /reserve
           </text>
         </g>
 
-        <g transform="translate(24, 184)">
-          <rect width="124" height="62" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
-          <text x="10" y="21" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-            CLIENT B · SEAT C4
+        <g transform="translate(28, 184)">
+          <rect width="128" height="64" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+          <text x="12" y="22" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
+            USER B · SEAT C4
           </text>
-          <text x="10" y="42" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
+          <text x="12" y="44" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="700">
             POST /reserve
           </text>
         </g>
 
-        {/* Converging Arrows */}
-        <path
-          d="M 148 123 L 180 123 L 180 162 L 204 162"
-          fill="none"
-          stroke="var(--accent-color)"
-          strokeWidth="1.4"
-          markerEnd="url(#cinema-arrow)"
-        />
-        <path
-          d="M 148 215 L 180 215 L 180 182 L 204 182"
-          fill="none"
-          stroke="var(--accent-color)"
-          strokeWidth="1.4"
-          markerEnd="url(#cinema-arrow)"
-        />
+        <path d="M 156 126 L 184 126 L 184 162 L 206 162" fill="none" stroke="var(--accent-color)" strokeWidth="1.4" markerEnd="url(#cinema-arrow)" />
+        <path d="M 156 216 L 184 216 L 184 182 L 206 182" fill="none" stroke="var(--accent-color)" strokeWidth="1.4" markerEnd="url(#cinema-arrow)" />
 
-        {/* Express + Atomic Guard */}
-        <g transform="translate(212, 92)">
-          <rect width="184" height="154" rx="3" fill="var(--bg-surface)" stroke="var(--accent-color)" strokeWidth="1.6" />
-          <rect width="184" height="26" rx="2" fill="var(--accent-soft-color)" />
-          <text x="10" y="17" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="600">
-            ATOMIC LOCK ENGINE
+        {/* Atomic Lock Guard */}
+        <g transform="translate(214, 94)">
+          <rect width="184" height="154" rx="10" fill="var(--bg-surface)" stroke="var(--accent-color)" strokeWidth="1.5" />
+          <rect width="184" height="30" rx="10" fill="var(--accent-soft-color)" />
+          <text x="14" y="20" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+            RESERVATION ENGINE
           </text>
-          <text x="10" y="50" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="12.5" fontWeight="700">
+          <text x="14" y="54" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700">
             Express + MongoDB
           </text>
-          <text x="10" y="70" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="9.5">
+          <text x="14" y="75" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="9.5">
             findOneAndUpdate(
           </text>
-          <text x="16" y="85" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
+          <text x="20" y="91" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
             seat: C4, status: FREE
           </text>
-          <text x="10" y="100" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="9.5">
+          <text x="14" y="107" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="9.5">
             ) -&gt; status: LOCKED
           </text>
-          <line x1="10" y1="114" x2="174" y2="114" stroke="var(--border-hairline)" />
-          <text x="10" y="133" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-            30%+ faster read queries
+          <line x1="14" y1="120" x2="170" y2="120" stroke="var(--border-hairline)" />
+          <text x="14" y="138" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+            Compound Showtime Index
           </text>
         </g>
 
-        {/* Branching Outcomes */}
-        <path
-          d="M 396 134 L 444 134"
-          fill="none"
-          stroke="var(--accent-color)"
-          strokeWidth="1.4"
-          markerEnd="url(#cinema-arrow)"
-        />
-        <path
-          d="M 396 208 L 444 208"
-          fill="none"
-          stroke="var(--border-strong)"
-          strokeWidth="1.4"
-          strokeDasharray="4 3"
-          markerEnd="url(#cinema-arrow)"
-        />
+        <path d="M 398 134 L 444 134" fill="none" stroke="var(--accent-color)" strokeWidth="1.4" markerEnd="url(#cinema-arrow)" />
+        <path d="M 398 210 L 444 210" fill="none" stroke="var(--border-strong)" strokeWidth="1.4" strokeDasharray="4 3" markerEnd="url(#cinema-arrow)" />
 
-        {/* Outcome 1: Confirmed */}
-        <g transform="translate(452, 92)">
-          <rect width="164" height="76" rx="3" fill="var(--bg-surface)" stroke="var(--accent-color)" strokeWidth="1.2" />
-          <text x="10" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-            200 OK · LOCK ACQUIRED
+        {/* Outcome 1 */}
+        <g transform="translate(452, 94)">
+          <rect width="160" height="72" rx="10" fill="var(--bg-surface)" stroke="var(--accent-color)" strokeWidth="1.2" />
+          <text x="12" y="22" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+            200 OK · RESERVED
           </text>
-          <text x="10" y="42" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="700">
-            Digital Ticket Issued
+          <text x="12" y="43" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12.5" fontWeight="700">
+            Ticket Confirmed
           </text>
-          <text x="10" y="60" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-            Compound Index Updated
+          <text x="12" y="59" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
+            Seat Map Synced Live
           </text>
         </g>
 
-        {/* Outcome 2: Collision Rejected */}
+        {/* Outcome 2 */}
         <g transform="translate(452, 180)">
-          <rect width="164" height="66" rx="3" fill="var(--bg-elevated)" stroke="var(--border-strong)" strokeWidth="1.2" />
-          <text x="10" y="21" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-            409 CONFLICT · GUARDED
+          <rect width="160" height="68" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+          <text x="12" y="22" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+            409 CONFLICT
           </text>
-          <text x="10" y="41" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
+          <text x="12" y="42" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12" fontWeight="700">
             Double-Book Blocked
           </text>
-          <text x="10" y="56" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-            Zero Race Conditions
+          <text x="12" y="57" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
+            Safe Retry Prompted
           </text>
         </g>
 
         {!compact && (
-          <g transform="translate(24, 326)">
-            <line x1="0" y1="-12" x2="592" y2="-12" stroke="var(--border-hairline)" />
+          <g transform="translate(28, 326)">
+            <line x1="0" y1="-12" x2="584" y2="-12" stroke="var(--border-hairline)" />
             <text x="0" y="8" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="10">
-              COMPOUND INDEXING + AGGREGATION PIPELINES · ZERO DOUBLE-BOOKING COLLISIONS
+              FULL-STACK RESERVATION ENGINE · ATOMIC SEAT LOCKS &amp; ADMIN SCHEDULE TOOLS
             </text>
           </g>
         )}
@@ -372,23 +284,17 @@ export default function ProjectArchitectureDiagram({
     );
   }
 
-  // Varia: Owned Production Shopify App Architecture
+  // Varia: Product Options & Cart Transform Architecture
   return (
     <svg
       viewBox="0 0 640 360"
       className="w-full h-full block select-none"
       role="img"
-      aria-label="Varia architecture diagram: Shopify Admin App Bridge connected via OAuth 2.0 to Node.js TypeScript Core, Shopify GraphQL Admin API, Webhooks, and PostgreSQL"
+      aria-label="Varia Shopify Product Options architecture: Storefront Option Widgets connected to Node.js TypeScript Engine, Shopify Cart Transform Checkout, and PostgreSQL"
     >
       <defs>
-        <pattern id="varia-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path
-            d="M 24 0 L 0 0 0 24"
-            fill="none"
-            stroke="var(--border-hairline)"
-            strokeWidth="0.7"
-            opacity="0.55"
-          />
+        <pattern id="varia-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="0.85" fill="var(--border-strong)" opacity="0.55" />
         </pattern>
         <marker
           id="varia-arrow"
@@ -403,128 +309,104 @@ export default function ProjectArchitectureDiagram({
         </marker>
       </defs>
 
-      <rect width="640" height="360" fill="var(--bg-canvas)" />
-      <rect width="640" height="360" fill="url(#varia-grid)" />
+      <rect width="640" height="360" fill="var(--bg-elevated)" />
+      <rect width="640" height="360" fill="url(#varia-dots)" />
 
       <text
-        x="24"
-        y="30"
+        x="28"
+        y="32"
         fill="var(--accent-color)"
         fontFamily="var(--font-mono)"
         fontSize="11"
         fontWeight="600"
       >
-        SYSTEM ARCHITECTURE · VARIA SHOPIFY MERCHANT APP
+        VARIA · PRODUCT OPTIONS &amp; CART TRANSFORM ENGINE
       </text>
-      <line x1="24" y1="42" x2="616" y2="42" stroke="var(--border-hairline)" strokeWidth="1" />
+      <line x1="28" y1="44" x2="612" y2="44" stroke="var(--border-hairline)" strokeWidth="1" />
 
-      {/* Node 1: Embedded Admin */}
-      <g transform="translate(26, 112)">
-        <rect width="144" height="120" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
-        <rect width="144" height="24" rx="2" fill="var(--bg-elevated)" />
-        <text x="10" y="16" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="600">
-          01. SHOPIFY ADMIN
+      {/* Node 1: Merchant & Storefront */}
+      <g transform="translate(28, 108)">
+        <rect width="146" height="128" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+        <text x="14" y="24" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+          01 · STOREFRONT
         </text>
-        <text x="10" y="48" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="700">
-          Embedded UI
+        <text x="14" y="48" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700">
+          Option Widgets
         </text>
-        <text x="10" y="67" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="10">
-          App Bridge · React
+        <text x="14" y="70" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
+          Swatches &amp; Inputs
         </text>
-        <text x="10" y="88" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-          Session Token Auth
+        <text x="14" y="88" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
+          Conditional Logic
         </text>
-        <text x="10" y="104" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-          OAuth 2.0 Handshake
+        <text x="14" y="106" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
+          Slide-Out Drawers
         </text>
       </g>
 
-      <line
-        x1="170"
-        y1="172"
-        x2="220"
-        y2="172"
-        stroke="var(--accent-color)"
-        strokeWidth="1.5"
-        markerEnd="url(#varia-arrow)"
-      />
-      <text x="176" y="162" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-        JWT
-      </text>
+      <line x1="174" y1="172" x2="224" y2="172" stroke="var(--accent-color)" strokeWidth="1.5" markerEnd="url(#varia-arrow)" />
 
-      {/* Node 2: Node/TS Core */}
-      <g transform="translate(228, 98)">
-        <rect width="164" height="148" rx="3" fill="var(--bg-surface)" stroke="var(--accent-color)" strokeWidth="1.6" />
-        <rect width="164" height="26" rx="2" fill="var(--accent-soft-color)" />
-        <text x="10" y="17" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="600">
-          02. NODE.JS + TS API
+      {/* Node 2: Varia App Core */}
+      <g transform="translate(232, 96)">
+        <rect width="164" height="152" rx="10" fill="var(--bg-surface)" stroke="var(--accent-color)" strokeWidth="1.5" />
+        <rect width="164" height="30" rx="10" fill="var(--accent-soft-color)" />
+        <text x="14" y="20" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+          02 · VARIA ENGINE
         </text>
-        <text x="10" y="50" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="12.5" fontWeight="700">
-          Varia Service Engine
+        <text x="14" y="54" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="13.5" fontWeight="700">
+          App Bridge &amp; API
         </text>
-        <text x="10" y="70" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="10">
-          Express · TypeScript
+        <text x="14" y="74" fill="var(--text-secondary)" fontFamily="var(--font-mono)" fontSize="10">
+          Node.js · TypeScript
         </text>
-        <line x1="10" y1="84" x2="154" y2="84" stroke="var(--border-hairline)" />
-        <text x="10" y="102" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-          · Variant Sync Engine
+        <line x1="14" y1="88" x2="150" y2="88" stroke="var(--border-hairline)" />
+        <text x="14" y="106" fill="var(--text-muted)" fontFamily="var(--font-sans)" fontSize="10">
+          • Product &amp; tag targeting
         </text>
-        <text x="10" y="118" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-          · HMAC Webhook Guard
+        <text x="14" y="123" fill="var(--text-muted)" fontFamily="var(--font-sans)" fontSize="10">
+          • Tax, currency &amp; HS rules
         </text>
-        <text x="10" y="134" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9.5">
-          · Indexed Query Cache
+        <text x="14" y="140" fill="var(--text-muted)" fontFamily="var(--font-sans)" fontSize="10">
+          • HMAC lifecycle webhooks
         </text>
       </g>
 
-      <path
-        d="M 392 142 L 444 142"
-        fill="none"
-        stroke="var(--accent-color)"
-        strokeWidth="1.4"
-        markerEnd="url(#varia-arrow)"
-      />
-      <path
-        d="M 392 204 L 444 204"
-        fill="none"
-        stroke="var(--accent-color)"
-        strokeWidth="1.4"
-        markerEnd="url(#varia-arrow)"
-      />
+      <path d="M 396 140 L 444 140" fill="none" stroke="var(--accent-color)" strokeWidth="1.4" markerEnd="url(#varia-arrow)" />
+      <path d="M 396 206 L 444 206" fill="none" stroke="var(--accent-color)" strokeWidth="1.4" markerEnd="url(#varia-arrow)" />
 
-      {/* Node 3A: GraphQL Admin API */}
-      <g transform="translate(452, 98)">
-        <rect width="162" height="68" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
-        <text x="10" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-          GRAPHQL ADMIN API
+      {/* Node 3A: Cart Transform */}
+      <g transform="translate(452, 96)">
+        <rect width="160" height="70" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+        <text x="12" y="22" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+          CART TRANSFORM
         </text>
-        <text x="10" y="42" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
-          Catalog &amp; Webhooks
+        <text x="12" y="43" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12" fontWeight="700">
+          Dynamic Add-On Price
         </text>
-        <text x="10" y="57" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-          Live Merchant Stores
+        <text x="12" y="58" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
+          Zero Duplicate Variants
         </text>
       </g>
 
-      {/* Node 3B: PostgreSQL */}
+      {/* Node 3B: PostgreSQL & GCP */}
       <g transform="translate(452, 178)">
-        <rect width="162" height="68" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
-        <text x="10" y="21" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-          POSTGRESQL + GCP
+        <rect width="160" height="70" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.2" />
+        <text x="12" y="22" fill="var(--accent-color)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
+          POSTGRESQL · GCP
         </text>
-        <text x="10" y="42" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
-          Pooled Store Schema
+        <text x="12" y="43" fill="var(--text-primary)" fontFamily="var(--font-display)" fontSize="12" fontWeight="700">
+          Store Option Flows
         </text>
-        <text x="10" y="57" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
-          Shop Sessions &amp; Rules
+        <text x="12" y="58" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="9">
+          Multi-Tenant Sessions
         </text>
       </g>
 
       {!compact && (
-        <g transform="translate(24, 326)">
-          <line x1="0" y1="-12" x2="592" y2="-12" stroke="var(--border-hairline)" />
+        <g transform="translate(28, 326)">
+          <line x1="0" y1="-12" x2="584" y2="-12" stroke="var(--border-hairline)" />
           <text x="0" y="8" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="10">
-            ROLE: LEAD ENGINEER · PRODUCTION SHOPIFY APP OWNED &amp; MAINTAINED END-TO-END
+            KORDESC · BUILT END-TO-END · LIVE ON SHOPIFY APP STORE
           </text>
         </g>
       )}

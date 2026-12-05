@@ -71,17 +71,17 @@ export interface ProfileExperienceConfig {
 }
 
 let currentProfileConfig: ProfileExperienceConfig = {
-  experienceYears: "1.6+",
+  experienceYears: "1.7+",
   startDate: "2025-05-01",
   currentRole: "Software Engineer",
   currentCompany: "Glacier Agency",
   location: "Toronto, Canada (Remote)",
   period: "May 2025 – Present",
   experienceBullets: [
-    "Diagnose p95/p99 latency spikes in production REST & GraphQL APIs: trace slow endpoints, remove in-loop DB reads/writes and repeated queries, and add missing PostgreSQL/MongoDB indexes and caching.",
-    "Own and ship live Shopify apps (Presia, Varia) and contribute to Alira — building App Bridge embedded dashboards, optical pricing engines, Billing GraphQL quota enforcement, and HMAC-verified webhook pipelines.",
-    "Design multi-tenant PostgreSQL & MongoDB schemas with composite indexing and connection pooling, cutting concurrent availability query latency by 30%+.",
-    "Implement OAuth 2.0, JWT, and HttpOnly session authentication flows alongside automated Google Cloud Storage upload pipelines and App Engine deployments.",
+    "Develop and maintain backend-focused full-stack JavaScript & TypeScript applications (Node.js, Express, React, PostgreSQL, MongoDB) from architecture through production deployment on Google Cloud Platform.",
+    "Build and ship live production Shopify applications (Presia and Varia) and contribute to Alira — covering React App Bridge dashboards, GraphQL Admin & Billing APIs, Cart Transform logic, and webhooks.",
+    "Diagnose p95/p99 latency spikes in production APIs: trace slow endpoints, remove in-loop DB reads/writes and repeated queries, and add missing PostgreSQL/MongoDB indexes and caching.",
+    "Design secure authentication flows (OAuth 2.0, JWT, HttpOnly cookies) and automated cloud storage and deployment pipelines across GCP App Engine, Cloud SQL, and Cloud Storage.",
   ],
   education: {
     degree: "BS in Computer Science",

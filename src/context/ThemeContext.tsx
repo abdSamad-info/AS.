@@ -18,9 +18,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       if (stored === "light" || stored === "dark") {
         return stored;
       }
-      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-        return "light";
-      }
     }
     return "dark";
   });
@@ -31,11 +28,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (theme === "light") {
       root.classList.add("light");
       root.classList.remove("dark");
-      metaTheme?.setAttribute("content", "#FAFAFA");
+      metaTheme?.setAttribute("content", "#F8FAFC");
     } else {
       root.classList.add("dark");
       root.classList.remove("light");
-      metaTheme?.setAttribute("content", "#090A0D");
+      metaTheme?.setAttribute("content", "#07090F");
     }
     localStorage.setItem("theme", theme);
   }, [theme]);

@@ -89,16 +89,16 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
 
   // Profile and Experience Editor State
   const [profileData, setProfileData] = useState({
-    experienceYears: "1.6+",
+    experienceYears: "1.7+",
     startDate: "2025-05-01",
     currentRole: "Software Engineer",
     currentCompany: "Glacier Agency",
     location: "Toronto, Canada (Remote)",
     period: "May 2025 – Present",
     bullet1:
-      "Diagnose p95/p99 latency spikes in production REST & GraphQL APIs: trace slow endpoints, remove in-loop DB reads/writes and repeated queries, and add missing PostgreSQL/MongoDB indexes and caching.",
+      "Develop and maintain backend-focused full-stack JavaScript & TypeScript applications (Node.js, Express, React, PostgreSQL, MongoDB) from API architecture through production deployment on Google Cloud Platform.",
     bullet2:
-      "Own and ship live Shopify apps (Presia, Varia) and contribute to Alira — building App Bridge dashboards, optical pricing engines, Billing GraphQL quotas, and webhook pipelines.",
+      "Build and ship live production Shopify applications (Presia and Varia) and contribute to Alira — covering GraphQL Admin & Billing APIs, Cart Transform logic, webhooks, and React App Bridge dashboards.",
     degree: "BS in Computer Science",
     eduPeriod: "Jan 2020 – Dec 2023",
     institution: "University of Sindh, Jamshoro",
@@ -149,9 +149,9 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
         const data = await res.json();
         if (data) {
           setProfileData({
-            experienceYears: data.experienceYears || "1.5+",
+            experienceYears: data.experienceYears || "1.7+",
             startDate: data.startDate || "2025-05-01",
-            currentRole: data.currentRole || "Full Stack Developer",
+            currentRole: data.currentRole || "Software Engineer",
             currentCompany: data.currentCompany || "Glacier Agency",
             location: data.location || "Toronto, Canada (Remote)",
             period: data.period || "May 2025 – Present",
@@ -743,12 +743,12 @@ export default function AdminModal({ isOpen, onClose }: AdminModalProps) {
                           onChange={(e) =>
                             setProfileData({ ...profileData, experienceYears: e.target.value })
                           }
-                          placeholder="e.g. 1.6+"
+                          placeholder="e.g. 1.7+"
                           required
                           className="w-full bg-canvas border border-hairline focus:border-accent rounded-sm px-3.5 py-2 text-xs text-primary focus:outline-none font-mono"
                         />
                         <span className="text-[10px] text-muted mt-1 block">
-                          Displayed in Hero &amp; About (1.6+ Years)
+                          Displayed in Hero, About &amp; Experience (1.7+ Years)
                         </span>
                       </div>
 

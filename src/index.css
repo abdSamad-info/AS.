@@ -3,59 +3,71 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   MASTER GLOBAL THEME PALETTE — SINGLE SOURCE OF TRUTH
-   Monochrome Graphite + Crisp Blue Accents (Dark & Light Modes)
-   Update these palette variables to retheme the entire site consistently.
+   MASTER GLOBAL THEME PALETTE — ORIGINAL ELECTRIC BLUE + CHAMPAGNE GOLD
+   Single Source of Truth for Dark Mode (Default) & Light Mode
    ========================================================================== */
 :root {
-  /* Crisp Blue Focal Accent Scale */
-  --palette-blue-deep: #1E3A8A;
+  /* Primary Electric Blue Scale */
+  --palette-dark: #1D4ED8;
+  --palette-mid: #2563EB;
+  --palette-bright: #3B82F6;
+  --palette-glow: #60A5FA;
   --palette-blue-dark: #1D4ED8;
   --palette-blue-mid: #2563EB;
-  --palette-blue-bright: #3B82F6;
 
-  /* Default Dark Mode — Monochrome Graphite */
-  --bg-canvas: #090A0D;
-  --bg-surface: #111318;
-  --bg-elevated: #181B22;
-  --bg-subtle: #14171F;
+  /* Secondary Champagne Gold Scale */
+  --secondary-dark: #B48A2C;
+  --secondary-mid: #D4AF37;
+  --secondary-bright: #F3D47A;
+  --secondary-soft: rgba(212, 175, 55, 0.12);
 
-  --border-hairline: #232730;
-  --border-strong: #323846;
+  /* Default Dark Mode — Deep Midnight Obsidian */
+  --bg-canvas: #07090F;
+  --bg-surface: #0D111A;
+  --bg-elevated: #131926;
+  --bg-subtle: #0F1420;
 
-  --text-primary: #F4F4F6;
-  --text-secondary: #A1A7B3;
-  --text-muted: #6E7582;
+  --border-hairline: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(59, 130, 246, 0.38);
 
-  --accent-color: var(--palette-blue-bright);
-  --accent-solid-color: var(--palette-blue-mid);
-  --accent-hover-color: var(--palette-blue-dark);
-  --accent-soft-color: color-mix(in srgb, var(--palette-blue-bright) 12%, transparent);
+  --text-primary: #F8FAFC;
+  --text-secondary: #B8C5D6;
+  --text-muted: #8B9BB2;
+
+  --accent-color: var(--palette-bright);
+  --accent-solid-color: var(--palette-mid);
+  --accent-hover-color: var(--palette-dark);
+  --accent-soft-color: rgba(59, 130, 246, 0.12);
   --accent-contrast-color: #FFFFFF;
 }
 
 html.light {
-  /* Clean Neutral Light Mode — Off-White + Deep Graphite Ink + Cobalt Blue */
-  --bg-canvas: #F8F9FB;
+  /* Clean Light Mode — Crisp Slate White + Electric Blue + Warm Gold */
+  --bg-canvas: #F8FAFC;
   --bg-surface: #FFFFFF;
   --bg-elevated: #F1F5F9;
   --bg-subtle: #F8FAFC;
 
-  --border-hairline: #D8DCE3;
-  --border-strong: #94A3B8;
+  --border-hairline: #E2E8F0;
+  --border-strong: #93C5FD;
 
-  --text-primary: #090D16;
-  --text-secondary: #1E293B;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
   --text-muted: #475569;
 
-  --accent-color: var(--palette-blue-mid);
-  --accent-solid-color: var(--palette-blue-mid);
-  --accent-hover-color: var(--palette-blue-dark);
-  --accent-soft-color: color-mix(in srgb, var(--palette-blue-mid) 10%, transparent);
+  --secondary-mid: #B48A2C;
+  --secondary-bright: #9A721E;
+  --secondary-soft: rgba(180, 138, 44, 0.11);
+
+  --accent-color: var(--palette-mid);
+  --accent-solid-color: var(--palette-mid);
+  --accent-hover-color: var(--palette-dark);
+  --accent-soft-color: rgba(37, 99, 235, 0.09);
   --accent-contrast-color: #FFFFFF;
 }
 
 @theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -66,7 +78,7 @@ html.light {
   --color-elevated: var(--bg-elevated);
   --color-subtle: var(--bg-subtle);
 
-  /* Semantic Hairline Borders */
+  /* Semantic Borders */
   --color-hairline: var(--border-hairline);
   --color-strong: var(--border-strong);
 
@@ -76,13 +88,17 @@ html.light {
   --color-muted: var(--text-muted);
   --color-text-dim: var(--text-muted);
 
-  /* Focal Accent Tokens */
+  /* Primary Electric Blue & Secondary Champagne Gold Tokens */
   --color-accent: var(--accent-color);
   --color-accent-solid: var(--accent-solid-color);
   --color-accent-solid-hover: var(--accent-hover-color);
   --color-accent-hover: var(--accent-hover-color);
   --color-accent-soft: var(--accent-soft-color);
   --color-accent-contrast: var(--accent-contrast-color);
+
+  --color-gold: var(--secondary-mid);
+  --color-gold-bright: var(--secondary-bright);
+  --color-gold-soft: var(--secondary-soft);
 }
 
 @layer base {
@@ -90,22 +106,23 @@ html.light {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     overflow-x: clip;
+    width: 100%;
     max-width: 100%;
   }
 
-  body {
+  body, #root {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
     overflow-x: clip;
+    width: 100%;
     max-width: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans);
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
@@ -117,12 +134,30 @@ html.light {
 }
 
 @layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(120deg, var(--palette-bright) 0%, var(--palette-glow) 48%, var(--secondary-bright) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  html.light .text-gradient-brand {
+    background: linear-gradient(120deg, var(--palette-dark) 0%, var(--palette-mid) 55%, var(--secondary-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
@@ -179,17 +214,17 @@ html.light .skeleton-shimmer::after {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in srgb, var(--accent-color) 55%, transparent);
+  background-color: color-mix(in srgb, var(--accent-color) 60%, transparent);
 }
 
-/* Optimized Print Styling */
+/* Clean Print Styling for Dedicated /resume Route */
 @media print {
   body {
     background: #ffffff !important;
     color: #0f172a !important;
   }
 
-  header, nav, footer, #back-to-top, button {
+  header, nav, footer, #back-to-top, .no-print {
     display: none !important;
   }
 
@@ -199,6 +234,8 @@ html.light .skeleton-shimmer::after {
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
   }
 
   #printable-resume h1,
@@ -211,7 +248,8 @@ html.light .skeleton-shimmer::after {
 
   #printable-resume p,
   #printable-resume span,
-  #printable-resume li {
+  #printable-resume li,
+  #printable-resume a {
     color: #334155 !important;
   }
 }
