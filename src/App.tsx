@@ -107,6 +107,10 @@ export default function App() {
       } else {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       }
+
+      window.requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("portfolio-scroll-sync"));
+      });
     }
   }, [route]);
 

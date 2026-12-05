@@ -4,8 +4,8 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { useTheme } from "../context/ThemeContext";
 
-const NODE_COUNT = 42;
-const MAX_CONNECTION_DIST = 3.6;
+const NODE_COUNT = 28;
+const MAX_CONNECTION_DIST = 3.8;
 const MAX_LINE_VERTICES = NODE_COUNT * NODE_COUNT * 2;
 
 // Pre-allocated scratch helpers (zero GC inside animation loop)
@@ -85,8 +85,9 @@ export default function Scroll3DLine() {
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.toneMappingExposure = 1.0;
+    const targetDpr = isSoftwareGl || initialSize.w < 768 ? 1 : Math.min(window.devicePixelRatio, 1.5);
+    renderer.setPixelRatio(targetDpr);
     renderer.setSize(initialSize.w, initialSize.h, false);
     renderer.setClearColor(0x000000, 0);
 
@@ -312,7 +313,7 @@ export default function Scroll3DLine() {
       camera.aspect = w / h;
       camera.position.z = w < 768 ? 14.5 : 11;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(isSoftwareGl || w < 768 ? 1 : Math.min(window.devicePixelRatio, 1.5));
       renderer.setSize(w, h, false);
       updateModulePlacement(w);
       updateScrollTarget();
@@ -334,42 +335,42 @@ export default function Scroll3DLine() {
     const applyThemePalette = (dark: boolean) => {
       if (dark) {
         outerWireMat.color.setHex(0x3b82f6);
-        outerWireMat.opacity = 0.28;
-        ringMat1.color.setHex(0x64748b);
-        ringMat1.opacity = 0.48;
-        ringMat2.color.setHex(0x3b82f6);
-        ringMat2.opacity = 0.42;
-        coreMat.color.setHex(0x1e293b);
-        coreMat.opacity = 0.65;
-        coreEdgesMat.color.setHex(0x60a5fa);
-        coreEdgesMat.opacity = 0.58;
-        satMat.color.setHex(0x3b82f6);
-        satMat.opacity = 0.85;
-        tetherMat.color.setHex(0x64748b);
-        tetherMat.opacity = 0.24;
-        nodeMat.color.setHex(0x3b82f6);
-        nodeMat.opacity = 0.55;
-        networkLineMat.color.setHex(0x64748b);
-        networkLineMat.opacity = 0.22;
-      } else {
-        outerWireMat.color.setHex(0x2563eb);
         outerWireMat.opacity = 0.22;
-        ringMat1.color.setHex(0x475569);
-        ringMat1.opacity = 0.3;
-        ringMat2.color.setHex(0x2563eb);
-        ringMat2.opacity = 0.28;
-        coreMat.color.setHex(0xcbd5e1);
-        coreMat.opacity = 0.55;
-        coreEdgesMat.color.setHex(0x1d4ed8);
-        coreEdgesMat.opacity = 0.45;
-        satMat.color.setHex(0x2563eb);
-        satMat.opacity = 0.72;
+        ringMat1.color.setHex(0x64748b);
+        ringMat1.opacity = 0.34;
+        ringMat2.color.setHex(0x3b82f6);
+        ringMat2.opacity = 0.32;
+        coreMat.color.setHex(0x1e293b);
+        coreMat.opacity = 0.5;
+        coreEdgesMat.color.setHex(0x60a5fa);
+        coreEdgesMat.opacity = 0.42;
+        satMat.color.setHex(0x3b82f6);
+        satMat.opacity = 0.65;
         tetherMat.color.setHex(0x64748b);
         tetherMat.opacity = 0.18;
-        nodeMat.color.setHex(0x2563eb);
+        nodeMat.color.setHex(0x3b82f6);
         nodeMat.opacity = 0.42;
+        networkLineMat.color.setHex(0x64748b);
+        networkLineMat.opacity = 0.16;
+      } else {
+        outerWireMat.color.setHex(0x2563eb);
+        outerWireMat.opacity = 0.17;
+        ringMat1.color.setHex(0x475569);
+        ringMat1.opacity = 0.22;
+        ringMat2.color.setHex(0x2563eb);
+        ringMat2.opacity = 0.22;
+        coreMat.color.setHex(0xcbd5e1);
+        coreMat.opacity = 0.42;
+        coreEdgesMat.color.setHex(0x1d4ed8);
+        coreEdgesMat.opacity = 0.34;
+        satMat.color.setHex(0x2563eb);
+        satMat.opacity = 0.55;
+        tetherMat.color.setHex(0x64748b);
+        tetherMat.opacity = 0.14;
+        nodeMat.color.setHex(0x2563eb);
+        nodeMat.opacity = 0.34;
         networkLineMat.color.setHex(0x475569);
-        networkLineMat.opacity = 0.17;
+        networkLineMat.opacity = 0.13;
       }
     };
 
@@ -401,6 +402,12 @@ export default function Scroll3DLine() {
 
     function tick() {
       if (disposed) return;
+
+      // Skip GPU work while browser tab is hidden to prevent battery/CPU waste
+      if (document.hidden) {
+        frameId = window.setTimeout(tick, 300);
+        return;
+      }
 
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
@@ -541,49 +548,54 @@ export default function Scroll3DLine() {
       aria-hidden="true"
       className="pointer-events-none fixed top-0 left-0 w-full max-w-[100vw] h-[100dvh] z-0 overflow-hidden select-none"
     >
-      {/* Layer A: Interactive Three.js 3D Module & Connected Node-Line Network */}
-      <div ref={canvasMountRef} className="absolute inset-0 w-full h-full overflow-hidden" />
+      {/* Layer A: Softly Blurred Atmospheric Three.js 3D Module & Node-Line Network */}
+      <div
+        ref={canvasMountRef}
+        className="absolute inset-0 w-full h-full overflow-hidden blur-[2.5px] opacity-65 dark:opacity-55 scale-[1.02]"
+      />
 
-      {/* Layer B: Scroll-Drawn Architectural Connecting Spine */}
+      {/* Layer B: Smoothly Animated, Softly Blurred Connecting Spine Ribbon */}
       <svg
-        className="w-full h-full max-w-full absolute inset-0 opacity-25 sm:opacity-40"
-        viewBox="0 0 1440 4800"
+        className="w-full h-full max-w-full absolute inset-0 blur-[1.5px] opacity-25 sm:opacity-35"
+        viewBox="0 0 1440 1000"
         fill="none"
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMid slice"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="scrollCurveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--palette-blue-dark)" stopOpacity="0.55" />
-            <stop offset="35%" stopColor="var(--accent-color)" stopOpacity="0.8" />
-            <stop offset="70%" stopColor="var(--palette-blue-mid)" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="var(--accent-color)" stopOpacity="0.85" />
+          <linearGradient id="scrollCurveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="var(--palette-blue-dark)" stopOpacity="0.25" />
+            <stop offset="35%" stopColor="var(--accent-color)" stopOpacity="0.75" />
+            <stop offset="70%" stopColor="var(--secondary-mid)" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="var(--accent-color)" stopOpacity="0.3" />
+          </linearGradient>
+          <linearGradient id="spinePulseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="var(--palette-glow)" stopOpacity="0.95" />
+            <stop offset="50%" stopColor="var(--secondary-bright)" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="var(--accent-color)" stopOpacity="0.95" />
           </linearGradient>
         </defs>
 
-        {/* Faint Technical Dashed Track */}
+        {/* Faint Ambient Guide Track */}
         <path
-          d="M 720 0
-             C 1150 400, 1300 900, 720 1200
-             C 140 1500, 200 2100, 720 2400
-             C 1250 2700, 1200 3300, 720 3600
-             C 200 3900, 280 4400, 720 4800"
+          d="M 720 -20
+             C 940 140, 1020 260, 720 420
+             C 420 580, 480 760, 720 1020"
           stroke="var(--accent-color)"
           strokeOpacity="0.14"
           strokeWidth="1.5"
-          strokeDasharray="4 6"
+          strokeDasharray="6 10"
           fill="none"
         />
 
-        {/* Scroll-Drawn Connecting Path */}
+        {/* Soft Wide Halo Behind Scroll-Drawn Ribbon */}
         <motion.path
-          d="M 720 0
-             C 1150 400, 1300 900, 720 1200
-             C 140 1500, 200 2100, 720 2400
-             C 1250 2700, 1200 3300, 720 3600
-             C 200 3900, 280 4400, 720 4800"
+          d="M 720 -20
+             C 940 140, 1020 260, 720 420
+             C 420 580, 480 760, 720 1020"
           stroke="url(#scrollCurveGrad)"
-          strokeWidth="2"
+          strokeOpacity="0.22"
+          strokeWidth="10"
           strokeLinecap="round"
           fill="none"
           style={{
@@ -591,31 +603,55 @@ export default function Scroll3DLine() {
           }}
         />
 
-        {/* Static Architectural Junction Nodes */}
+        {/* Primary Smooth Scroll-Drawn Connecting Ribbon */}
+        <motion.path
+          d="M 720 -20
+             C 940 140, 1020 260, 720 420
+             C 420 580, 480 760, 720 1020"
+          stroke="url(#scrollCurveGrad)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          fill="none"
+          style={{
+            pathLength: smoothProgress,
+          }}
+        />
+
+        {/* Continuous Gentle Flowing Light Pulse Along the Ribbon (Pure CSS, Zero JS Overhead) */}
+        <path
+          d="M 720 -20
+             C 940 140, 1020 260, 720 420
+             C 420 580, 480 760, 720 1020"
+          stroke="url(#spinePulseGrad)"
+          strokeOpacity="0.7"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          fill="none"
+          className="spine-pulse-path"
+        />
+
+        {/* Subtle Architectural Waypoint Rings */}
         {[
-          { cx: 720, cy: 300 },
-          { cx: 720, cy: 1200 },
-          { cx: 720, cy: 2400 },
-          { cx: 720, cy: 3600 },
-          { cx: 720, cy: 4600 },
+          { cx: 882, cy: 196 },
+          { cx: 720, cy: 420 },
+          { cx: 536, cy: 670 },
         ].map((node, i) => (
           <g key={i}>
             <circle
               cx={node.cx}
               cy={node.cy}
-              r="9"
+              r="11"
               stroke="var(--accent-color)"
-              strokeOpacity="0.28"
+              strokeOpacity="0.22"
               strokeWidth="1"
-              strokeDasharray="3 3"
               fill="none"
             />
             <circle
               cx={node.cx}
               cy={node.cy}
               r="3"
-              fill="var(--accent-color)"
-              opacity="0.75"
+              fill="var(--secondary-bright)"
+              opacity="0.55"
             />
           </g>
         ))}

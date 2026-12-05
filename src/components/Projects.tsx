@@ -39,18 +39,18 @@ export default function Projects({ projects, onSelectProject }: ProjectsProps) {
         </div>
 
         {/* Full-Width 3-Column Separated Showcase Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
           {projects.map((project, index) => {
             const indexNum = String(index + 1).padStart(2, "0");
             return (
               <motion.article
                 key={project.slug}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{
-                  duration: 0.34,
-                  delay: Math.min(index * 0.05, 0.25),
+                  duration: 0.28,
+                  delay: Math.min(index * 0.04, 0.2),
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 role="button"
@@ -63,12 +63,13 @@ export default function Projects({ projects, onSelectProject }: ProjectsProps) {
                   }
                 }}
                 aria-label={`Open ${project.title} project page`}
-                className="group min-w-0 rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm hover:border-strong transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-600/10 flex flex-col overflow-hidden cursor-pointer focus-visible:ring-2 focus-visible:ring-accent"
+                className="project-card-frame group min-w-0 rounded-2xl border border-hairline bg-surface/95 hover:bg-surface hover:border-accent/55 active:border-accent/70 hover:shadow-[0_0_0_1px_rgba(59,130,246,0.22),0_14px_34px_-14px_rgba(37,99,235,0.25)] flex flex-col overflow-hidden cursor-pointer focus-visible:ring-2 focus-visible:ring-accent"
               >
-                {/* Preview Media */}
+                {/* Preview Media (Grounded — zero scale/zoom on hover, subtle sheen sweep instead) */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-elevated border-b border-hairline">
+                  <div className="project-card-sheen" aria-hidden="true" />
                   {project.diagramVariant ? (
-                    <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]">
+                    <div className="w-full h-full">
                       <ProjectArchitectureDiagram variant={project.diagramVariant} compact />
                     </div>
                   ) : project.image && !failedImages[project.id] ? (
@@ -77,7 +78,7 @@ export default function Projects({ projects, onSelectProject }: ProjectsProps) {
                       alt={project.imageAlt || `${project.title} — ${project.subtitle}`}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-center transition-[filter] duration-300 group-hover:brightness-[1.04]"
                       onError={(e) => {
                         const target = e.currentTarget;
                         if (project.image && project.image.startsWith("/api/images/") && !target.dataset.retried) {
@@ -98,7 +99,7 @@ export default function Projects({ projects, onSelectProject }: ProjectsProps) {
                 </div>
 
                 {/* Card Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between gap-5 min-w-0">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5 min-w-0">
                   <div className="min-w-0">
                     <div className="flex items-center justify-between gap-2 text-xs font-mono text-muted mb-3">
                       <span className="tabular-nums truncate">
@@ -115,7 +116,7 @@ export default function Projects({ projects, onSelectProject }: ProjectsProps) {
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl font-bold text-primary group-hover:text-accent transition-colors leading-snug">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-primary group-hover:text-accent transition-colors duration-200 leading-snug">
                       {project.title}
                     </h3>
                     <p className="text-xs font-medium text-secondary mt-1 mb-3">{project.subtitle}</p>
@@ -127,7 +128,7 @@ export default function Projects({ projects, onSelectProject }: ProjectsProps) {
                       {project.tech.slice(0, 4).join(" · ")}
                     </p>
 
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
                         {project.shopifyUrl && (
                           <a
@@ -170,9 +171,11 @@ export default function Projects({ projects, onSelectProject }: ProjectsProps) {
                         )}
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent group-hover:translate-x-0.5 transition-transform whitespace-nowrap">
-                        <span>View Project</span>
-                        <ArrowUpRight size={14} />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent whitespace-nowrap">
+                        <span className="relative after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-full after:h-[1.5px] after:bg-accent after:origin-left after:scale-x-0 group-hover:after:scale-x-100 after:transition-transform after:duration-200">
+                          View Project
+                        </span>
+                        <ArrowUpRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />
                       </span>
                     </div>
                   </div>

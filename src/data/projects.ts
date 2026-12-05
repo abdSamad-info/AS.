@@ -272,7 +272,7 @@ export function getProjectBySlug(projects: ProjectItem[], slug: string): Project
 export function getAdjacentProjects(projects: ProjectItem[], currentSlug: string) {
   const index = projects.findIndex((p) => p.slug === currentSlug);
   if (index === -1) return { prev: null, next: null, index: -1 };
-  const prev = projects[(index - 1 + projects.length) % projects.length];
-  const next = projects[(index + 1) % projects.length];
+  const prev = index > 0 ? projects[index - 1] : null;
+  const next = index < projects.length - 1 ? projects[index + 1] : null;
   return { prev, next, index };
 }

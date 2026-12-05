@@ -1,5 +1,5 @@
 import { Menu, X, Sun, Moon, FileText } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "../context/ThemeContext";
 import Logo from "./Logo";
@@ -15,7 +15,7 @@ interface NavbarProps {
   onNavigateResume: () => void;
 }
 
-const navItems: Array<{ label: string; sectionId?: string; isResume?: boolean }> = [
+const navItems: Array<{ label: string; sectionId: string }> = [
   { label: "Projects", sectionId: "projects" },
   { label: "About", sectionId: "about" },
   { label: "Experience", sectionId: "experience" },
@@ -26,56 +26,150 @@ const navItems: Array<{ label: string; sectionId?: string; isResume?: boolean }>
 export default function Navbar({ route, onNavigateHome, onNavigateResume }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("projects");
+  // Default null so Hero starts clean with NO section highlighted
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const { isDark, toggleTheme } = useTheme();
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-      if (route.view !== "home") return;
+  const navContainerRef = useRef<HTMLElement>(null);
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicator, setIndicator] = useState<{
+    left: number;
+    width: number;
+    visible: boolean;
+    animateMove: boolean;
+  }>({
+    left: 0,
+    width: 0,
+    visible: false,
+    animateMove: false,
+  });
 
-      const sectionIds = ["projects", "about", "experience", "skills", "contact"];
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 170 && rect.bottom >= 170) {
-          setActiveSection(id);
+  const activeNavKey: string | null =
+    route.view === "project"
+      ? "projects"
+      : route.view === "home"
+      ? activeSection
+      : null;
+
+  const syncScrollSpy = useCallback(() => {
+    setScrolled(window.scrollY > 20);
+    if (route.view !== "home") return;
+
+    const projectsEl = document.getElementById("projects");
+    // Wait if Home DOM is not mounted yet during route transition
+    if (!projectsEl) return;
+
+    const triggerY = 170;
+    const projectsRect = projectsEl.getBoundingClientRect();
+
+    // Above the Projects section (Hero view) -> clear highlight
+    if (projectsRect.top > triggerY) {
+      setActiveSection((prev) => (prev === null ? prev : null));
+      return;
+    }
+
+    // If scrolled right to the bottom of the page, highlight Contact
+    const docHeight = document.documentElement.scrollHeight;
+    if (window.innerHeight + window.scrollY >= docHeight - 40) {
+      setActiveSection((prev) => (prev === "contact" ? prev : "contact"));
+      return;
+    }
+
+    let matched: string | null = null;
+    for (const item of navItems) {
+      const el = document.getElementById(item.sectionId);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerY && rect.bottom > triggerY) {
+        matched = item.sectionId;
+        break;
+      }
+    }
+
+    // Fallback: if between sections below Projects, keep the last section whose top passed triggerY
+    if (!matched) {
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const el = document.getElementById(navItems[i].sectionId);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          matched = navItems[i].sectionId;
           break;
         }
       }
-    };
+    }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    setActiveSection((prev) => (prev === matched ? prev : matched));
   }, [route.view]);
 
   useEffect(() => {
+    window.addEventListener("scroll", syncScrollSpy, { passive: true });
+    window.addEventListener("portfolio-scroll-sync", syncScrollSpy);
+    syncScrollSpy();
+
+    // Re-check once after mount/transition settle when entering Home
+    let rafId = 0;
+    let timerId = 0;
+    if (route.view === "home") {
+      rafId = window.requestAnimationFrame(syncScrollSpy);
+      timerId = window.setTimeout(syncScrollSpy, 220);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", syncScrollSpy);
+      window.removeEventListener("portfolio-scroll-sync", syncScrollSpy);
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [route.view, syncScrollSpy]);
+
+  // Measure and update the single persistent underline bar ONLY when activeNavKey changes or viewport resizes
+  const updateIndicator = useCallback(() => {
+    if (!activeNavKey) {
+      setIndicator((prev) => (prev.visible ? { ...prev, visible: false, animateMove: false } : prev));
+      return;
+    }
+    const activeEl = itemRefs.current[activeNavKey];
+    const navEl = navContainerRef.current;
+    if (!activeEl || !navEl) return;
+
+    const left = activeEl.offsetLeft;
+    const width = activeEl.offsetWidth;
+    setIndicator((prev) => {
+      if (prev.left === left && prev.width === width && prev.visible) {
+        return prev;
+      }
+      return {
+        left,
+        width,
+        visible: true,
+        animateMove: prev.visible,
+      };
+    });
+  }, [activeNavKey]);
+
+  useEffect(() => {
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator, { passive: true });
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [updateIndicator]);
+
+  useEffect(() => {
     setMobileMenuOpen(false);
-  }, [route]);
+  }, [route.view, route.view === "project" ? route.slug : ""]);
 
   const handleItemClick = (item: (typeof navItems)[number]) => {
     setMobileMenuOpen(false);
-    if (item.isResume) {
-      onNavigateResume();
-      return;
-    }
+    setActiveSection(item.sectionId);
     onNavigateHome(item.sectionId);
   };
 
-  const isItemActive = (item: (typeof navItems)[number]) => {
-    if (route.view === "project" && item.sectionId === "projects") return true;
-    if (route.view === "home" && item.sectionId === activeSection) return true;
-    return false;
-  };
+  const isItemActive = (item: (typeof navItems)[number]) => activeNavKey === item.sectionId;
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full max-w-full transition-all duration-200 no-print ${
+      className={`sticky top-0 z-50 w-full max-w-full transition-colors duration-200 no-print ${
         scrolled
-          ? "bg-canvas/88 backdrop-blur-xl border-b border-hairline shadow-lg shadow-black/10"
-          : "bg-canvas/65 backdrop-blur-md border-b border-hairline/50"
+          ? "bg-canvas/90 backdrop-blur-xl border-b border-hairline shadow-lg shadow-black/10"
+          : "bg-canvas/70 backdrop-blur-md border-b border-hairline/50"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4 sm:gap-8">
@@ -84,6 +178,7 @@ export default function Navbar({ route, onNavigateHome, onNavigateResume }: Navb
           href="/"
           onClick={(e) => {
             e.preventDefault();
+            setActiveSection(null);
             onNavigateHome();
           }}
           className="shrink-0"
@@ -92,34 +187,49 @@ export default function Navbar({ route, onNavigateHome, onNavigateResume }: Navb
           <Logo size="sm" showText />
         </a>
 
-        {/* Zone 2: Clean Single-Line Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+        {/* Zone 2: Clean Single-Line Navigation Links with Persistent Zero-Flicker Underline */}
+        <nav
+          ref={navContainerRef}
+          aria-label="Primary navigation"
+          className="relative hidden lg:flex items-center gap-7"
+        >
           {navItems.map((item) => {
             const active = isItemActive(item);
             return (
               <a
-                key={item.label}
+                key={item.sectionId}
+                ref={(el) => {
+                  itemRefs.current[item.sectionId] = el;
+                }}
                 href={`/#${item.sectionId}`}
                 onClick={(e) => {
                   e.preventDefault();
                   handleItemClick(item);
                 }}
                 aria-current={active ? "page" : undefined}
-                className={`relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative py-1.5 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
                   active ? "text-primary" : "text-secondary hover:text-primary"
                 }`}
               >
                 {item.label}
-                {active && (
-                  <motion.span
-                    layoutId="nav-active-bar"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[var(--palette-bright)] to-[var(--secondary-bright)]"
-                  />
-                )}
               </a>
             );
           })}
+
+          {/* Single Persistent Sliding Indicator (Never unmounts or flickers on Next/Previous project changes) */}
+          <span
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(${indicator.left}px, 0, 0)`,
+              width: `${indicator.width}px`,
+              opacity: indicator.visible ? 1 : 0,
+            }}
+            className={`pointer-events-none absolute left-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[var(--palette-bright)] to-[var(--secondary-bright)] will-change-transform ${
+              indicator.animateMove
+                ? "transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                : "transition-opacity duration-200 ease-out"
+            }`}
+          />
         </nav>
 
         {/* Zone 3: Theme Toggle + Resume Page Action + Mobile Drawer */}

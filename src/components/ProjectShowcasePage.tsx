@@ -117,16 +117,21 @@ export default function ProjectShowcasePage({
         <AnimatePresence mode="wait">
           <motion.div
             key={project.slug}
-            initial={{ opacity: 0, x: initialX, y: direction === 0 ? 12 : 0 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
+            initial={{ opacity: 0, x: initialX }}
+            animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: exitX }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-10 sm:space-y-12"
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-8 sm:space-y-12"
           >
-            {/* Header & Action Links */}
-            <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            {/* Beat 1: Header & Action Links */}
+            <motion.header
+              initial={{ opacity: 0, y: direction === 0 ? 10 : 0 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, delay: 0.02, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+            >
               <div className="space-y-3 max-w-3xl">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-muted">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-secondary">
                   <span className="text-accent font-semibold">{project.category}</span>
                   <span aria-hidden="true">·</span>
                   <span className="text-[var(--secondary-bright)] font-medium">{project.roleLabel}</span>
@@ -137,7 +142,7 @@ export default function ProjectShowcasePage({
                 <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-primary leading-[1.08]">
                   {project.title}
                 </h1>
-                <p className="text-lg sm:text-xl text-secondary leading-relaxed">{project.subtitle}</p>
+                <p className="text-base sm:text-xl text-secondary leading-relaxed">{project.subtitle}</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -146,7 +151,7 @@ export default function ProjectShowcasePage({
                     href={project.shopifyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-accent-solid hover:bg-accent-hover text-accent-contrast text-sm font-semibold inline-flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-all whitespace-nowrap"
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-accent-solid hover:bg-accent-hover text-accent-contrast text-sm font-semibold inline-flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-colors whitespace-nowrap"
                   >
                     <Store size={16} />
                     <span>Shopify App Store</span>
@@ -159,7 +164,7 @@ export default function ProjectShowcasePage({
                     href={project.productPageUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-hairline bg-surface/90 hover:border-strong text-primary text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-hairline bg-surface/95 hover:border-accent/55 text-primary text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap"
                   >
                     <Globe size={15} className="text-[var(--secondary-bright)]" />
                     <span>Product Page</span>
@@ -172,7 +177,7 @@ export default function ProjectShowcasePage({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-accent-solid hover:bg-accent-hover text-accent-contrast text-sm font-semibold inline-flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-all whitespace-nowrap"
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-accent-solid hover:bg-accent-hover text-accent-contrast text-sm font-semibold inline-flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-colors whitespace-nowrap"
                   >
                     <ExternalLink size={15} />
                     <span>Open Live App</span>
@@ -184,7 +189,7 @@ export default function ProjectShowcasePage({
                     href={project.downloadUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-accent-solid hover:bg-accent-hover text-accent-contrast text-sm font-semibold inline-flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-all whitespace-nowrap"
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-accent-solid hover:bg-accent-hover text-accent-contrast text-sm font-semibold inline-flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-colors whitespace-nowrap"
                   >
                     <Download size={15} />
                     <span>Download Installer</span>
@@ -196,17 +201,22 @@ export default function ProjectShowcasePage({
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-hairline bg-surface/90 hover:border-strong text-primary text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-hairline bg-surface/95 hover:border-accent/55 text-primary text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap"
                   >
                     <Github size={15} />
                     <span>GitHub</span>
                   </a>
                 )}
               </div>
-            </header>
+            </motion.header>
 
-            {/* Full-Width Showcase Visual Frame */}
-            <div className="relative rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm overflow-hidden shadow-2xl shadow-black/20">
+            {/* Beat 2: Full-Width Showcase Visual Frame */}
+            <motion.div
+              initial={{ opacity: 0, y: direction === 0 ? 12 : 0 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: 0.07, ease: [0.16, 1, 0.3, 1] }}
+              className="relative rounded-2xl border border-hairline bg-surface/95 overflow-hidden shadow-2xl shadow-black/20"
+            >
               {project.diagramVariant ? (
                 <div className="aspect-[16/9] w-full">
                   <ProjectArchitectureDiagram variant={project.diagramVariant} />
@@ -234,18 +244,23 @@ export default function ProjectShowcasePage({
                     type="button"
                     onClick={() => setLightboxOpen(true)}
                     aria-label="Open fullscreen image preview"
-                    className="absolute bottom-4 right-4 min-h-[40px] px-3.5 py-2 rounded-xl bg-canvas/88 backdrop-blur-md border border-hairline text-xs font-medium text-primary hover:border-accent inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 min-h-[40px] px-3.5 py-2 rounded-xl bg-canvas/90 border border-hairline text-xs font-medium text-primary hover:border-accent inline-flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <Maximize2 size={14} className="text-accent" />
                     <span>Inspect Fullscreen</span>
                   </button>
                 </div>
               ) : null}
-            </div>
+            </motion.div>
 
             {/* Forge Release Status Banner */}
             {project.downloadSize && (
-              <div className="rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-2xl border border-hairline bg-surface/95 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
                 <div className="flex items-start sm:items-center gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
                     {project.downloadUrl ? <HardDrive size={18} /> : <Clock size={18} />}
@@ -262,14 +277,19 @@ export default function ProjectShowcasePage({
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-mono text-muted shrink-0">{project.downloadSize}</span>
-              </div>
+                <span className="text-xs font-mono text-secondary shrink-0">{project.downloadSize}</span>
+              </motion.div>
             )}
 
-            {/* Case Study 12-Column Breakdown */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-              <div className="lg:col-span-8 space-y-8 min-w-0">
-                <section className="rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm p-6 sm:p-8 space-y-4">
+            {/* Beat 3: Case Study 12-Column Breakdown */}
+            <motion.div
+              initial={{ opacity: 0, y: direction === 0 ? 12 : 0 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 lg:grid-cols-12 items-start gap-6 sm:gap-8 lg:gap-10"
+            >
+              <div className="lg:col-span-8 space-y-6 sm:space-y-8 min-w-0">
+                <section className="rounded-2xl border border-hairline bg-surface/95 p-6 sm:p-8 space-y-4">
                   <h2 className="font-display text-xl sm:text-2xl font-bold text-primary">Overview</h2>
                   <div className="space-y-4 text-[15px] sm:text-base text-secondary leading-relaxed">
                     {project.overview.map((paragraph, i) => (
@@ -278,7 +298,7 @@ export default function ProjectShowcasePage({
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm p-6 sm:p-8 space-y-4">
+                <section className="rounded-2xl border border-hairline bg-surface/95 p-6 sm:p-8 space-y-4">
                   <h2 className="font-display text-xl sm:text-2xl font-bold text-primary">
                     Key Features &amp; Engineering Highlights
                   </h2>
@@ -286,7 +306,7 @@ export default function ProjectShowcasePage({
                     {project.highlights.map((item, i) => (
                       <li
                         key={i}
-                        className="rounded-xl border border-hairline bg-elevated/50 p-4 flex items-start gap-3 text-sm text-secondary leading-relaxed"
+                        className="rounded-xl border border-hairline bg-elevated/55 p-4 flex items-start gap-3 text-sm text-secondary leading-relaxed"
                       >
                         <CheckCircle2 size={16} className="text-accent shrink-0 mt-0.5" />
                         <span>{item}</span>
@@ -297,7 +317,7 @@ export default function ProjectShowcasePage({
               </div>
 
               <aside className="lg:col-span-4 space-y-6 min-w-0">
-                <div className="rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm p-6 space-y-5">
+                <div className="rounded-2xl border border-hairline bg-surface/95 p-6 space-y-5">
                   <div>
                     <p className="text-xs font-mono text-[var(--secondary-bright)] mb-1">Role &amp; Ownership</p>
                     <p className="text-sm font-semibold text-primary">{project.roleLabel}</p>
@@ -321,49 +341,53 @@ export default function ProjectShowcasePage({
                   </div>
                 </div>
               </aside>
-            </div>
+            </motion.div>
           </motion.div>
         </AnimatePresence>
 
-        {/* Bottom Previous / Next Project Switcher */}
-        <nav
-          aria-label="Project navigation"
-          className="mt-14 pt-10 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4"
-        >
-          {prev && (
-            <button
-              type="button"
-              onClick={() => onSelectProject(prev.slug, -1)}
-              className="group rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm hover:border-strong p-6 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-            >
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent transition-colors mb-2">
-                <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
-                <span>Previous Project</span>
-              </span>
-              <p className="font-display text-lg font-bold text-primary group-hover:text-accent transition-colors">
-                {prev.title}
-              </p>
-              <p className="text-xs text-secondary mt-0.5">{prev.subtitle}</p>
-            </button>
-          )}
+        {/* Bottom Previous / Next Project Switcher (Strictly bounded — no Previous on first, no Next on last) */}
+        {(prev || next) && (
+          <nav
+            aria-label="Project navigation"
+            className="mt-12 sm:mt-14 pt-8 sm:pt-10 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
+            {prev && (
+              <button
+                type="button"
+                onClick={() => onSelectProject(prev.slug, -1)}
+                className="project-card-frame group rounded-2xl border border-hairline bg-surface/95 hover:bg-surface hover:border-accent/55 hover:shadow-[0_0_0_1px_rgba(59,130,246,0.2)] p-5 sm:p-6 text-left overflow-hidden cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-secondary group-hover:text-accent transition-colors mb-2">
+                  <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform duration-200" />
+                  <span>Previous Project</span>
+                </span>
+                <p className="font-display text-lg font-bold text-primary group-hover:text-accent transition-colors">
+                  {prev.title}
+                </p>
+                <p className="text-xs text-secondary mt-0.5">{prev.subtitle}</p>
+              </button>
+            )}
 
-          {next && (
-            <button
-              type="button"
-              onClick={() => onSelectProject(next.slug, 1)}
-              className="group rounded-2xl border border-hairline bg-surface/90 backdrop-blur-sm hover:border-strong p-6 text-left sm:text-right transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-            >
-              <span className="inline-flex items-center sm:justify-end gap-1.5 text-xs font-mono text-muted group-hover:text-accent transition-colors mb-2 w-full">
-                <span>Next Project</span>
-                <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-              </span>
-              <p className="font-display text-lg font-bold text-primary group-hover:text-accent transition-colors">
-                {next.title}
-              </p>
-              <p className="text-xs text-secondary mt-0.5">{next.subtitle}</p>
-            </button>
-          )}
-        </nav>
+            {next && (
+              <button
+                type="button"
+                onClick={() => onSelectProject(next.slug, 1)}
+                className={`project-card-frame group rounded-2xl border border-hairline bg-surface/95 hover:bg-surface hover:border-accent/55 hover:shadow-[0_0_0_1px_rgba(59,130,246,0.2)] p-5 sm:p-6 text-left sm:text-right overflow-hidden cursor-pointer ${
+                  !prev ? "sm:col-start-2" : ""
+                }`}
+              >
+                <span className="inline-flex items-center sm:justify-end gap-1.5 text-xs font-mono text-secondary group-hover:text-accent transition-colors mb-2 w-full">
+                  <span>Next Project</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" />
+                </span>
+                <p className="font-display text-lg font-bold text-primary group-hover:text-accent transition-colors">
+                  {next.title}
+                </p>
+                <p className="text-xs text-secondary mt-0.5">{next.subtitle}</p>
+              </button>
+            )}
+          </nav>
+        )}
       </div>
 
       {/* Clean Fullscreen Screenshot Lightbox */}
